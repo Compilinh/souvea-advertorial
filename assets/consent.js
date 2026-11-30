@@ -1,0 +1,117 @@
+(function () {
+  var KEY = 'fgh_cookie_consent';
+
+  var PIXEL_ID = '994197009757866';
+  var pixelLoaded = false;
+
+  // Wird nur nach Einwilligung ausgeführt: lädt das Meta Pixel.
+  function onConsentGranted() {
+    if (pixelLoaded) return;
+    pixelLoaded = true;
+
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+
+    fbq('init', PIXEL_ID);
+    fbq('track', 'PageView');
+
+    // ViewContent erst, wenn die Hälfte des Artikels gelesen wurde
+    var vcSent = false;
+    function checkScroll() {
+      if (vcSent) return;
+      var h = document.documentElement;
+      if ((h.scrollTop + window.innerHeight) / h.scrollHeight >= 0.5) {
+        vcSent = true;
+        fbq('track', 'ViewContent', { content_name: 'Advertorial Kraft Marmeladenglas' });
+        window.removeEventListener('scroll', checkScroll);
+      }
+    }
+    window.addEventListener('scroll', checkScroll, { passive: true });
+    checkScroll();
+
+    // Klick auf einen Shop-Button
+    var ctas = document.querySelectorAll('.cta-button');
+    for (var i = 0; i < ctas.length; i++) {
+      ctas[i].addEventListener('click', function (e) {
+        fbq('track', 'Lead', { content_name: e.currentTarget.textContent.trim() });
+      });
+    }
+  }
+
+  function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function write(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+
+  var G = '#326C53';
+  var css = '#cc-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9998;display:flex;align-items:center;justify-content:center;padding:16px}'
+    + '#cc-banner{background:#fff;color:#2b2b2b;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.25);padding:24px 22px 20px;width:100%;max-width:560px;font-family:Poppins,sans-serif;font-size:14px;line-height:1.55;text-align:center}'
+    + '#cc-banner p{margin:0 0 18px;color:#3a3a3a}'
+    + '#cc-banner a{color:#000;text-decoration:underline}'
+    + '#cc-banner .cc-link{display:inline-block;background:none;border:none;font-family:inherit;font-size:15px;font-weight:600;color:#000;cursor:pointer;margin:0 0 16px;padding:4px 8px}'
+    + '#cc-banner .cc-ok{display:block;width:100%;font-family:inherit;font-size:16px;font-weight:600;padding:13px 16px;border-radius:6px;border:none;background:' + G + ';color:#fff;cursor:pointer}'
+    + '#cc-banner .cc-ok:hover{background:#285944}'
+    + '#cc-banner .cc-save{display:block;width:100%;font-family:inherit;font-size:15px;font-weight:600;padding:12px 16px;border-radius:6px;border:2px solid ' + G + ';background:#fff;color:' + G + ';cursor:pointer;margin-bottom:10px}'
+    + '#cc-banner h2{font-size:17px;font-weight:600;margin:0 0 14px;color:#000}'
+    + '#cc-banner .cc-row{display:flex;align-items:flex-start;gap:12px;text-align:left;padding:12px 0;border-top:1px solid #E2DED5}'
+    + '#cc-banner .cc-row:last-of-type{border-bottom:1px solid #E2DED5;margin-bottom:18px}'
+    + '#cc-banner .cc-row input{width:20px;height:20px;margin-top:2px;accent-color:' + G + ';flex-shrink:0}'
+    + '#cc-banner .cc-row strong{display:block;color:#000;font-size:14.5px}'
+    + '#cc-banner .cc-row span{font-size:13px;color:#54595F}';
+
+  function close(o) { o.remove(); }
+
+  function decide(o, granted) {
+    var before = read();
+    write(granted ? 'granted' : 'denied');
+    close(o);
+    if (granted) onConsentGranted();
+    else if (pixelLoaded || before === 'granted') location.reload();
+  }
+
+  function renderMain(o, box) {
+    box.innerHTML = '<p>Unsere Website verwendet Cookies, um dein Nutzererlebnis zu verbessern. '
+      + 'Cookies können zur Personalisierung von Anzeigen verwendet werden. Ist das für dich in Ordnung?<br>'
+      + '<a href="datenschutz.html">Ich will mehr wissen</a>.</p>'
+      + '<button type="button" class="cc-link" id="cc-settings">Einstellungen</button>'
+      + '<button type="button" class="cc-ok" id="cc-accept">Ok</button>';
+    document.getElementById('cc-accept').onclick = function () { decide(o, true); };
+    document.getElementById('cc-settings').onclick = function () { renderSettings(o, box); };
+  }
+
+  function renderSettings(o, box) {
+    var on = read() === 'granted';
+    box.innerHTML = '<h2>Cookie-Einstellungen</h2>'
+      + '<label class="cc-row"><input type="checkbox" checked disabled>'
+      + '<div><strong>Notwendig</strong><span>Speichert deine Cookie-Auswahl. Immer aktiv.</span></div></label>'
+      + '<label class="cc-row"><input type="checkbox" id="cc-marketing"' + (on ? ' checked' : '') + '>'
+      + '<div><strong>Marketing (Meta-Pixel)</strong><span>Misst, wie unsere Anzeigen auf Facebook und Instagram wirken. '
+      + 'Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span></div></label>'
+      + '<button type="button" class="cc-save" id="cc-save">Auswahl speichern</button>'
+      + '<button type="button" class="cc-ok" id="cc-accept">Alle akzeptieren</button>';
+    document.getElementById('cc-save').onclick = function () {
+      decide(o, document.getElementById('cc-marketing').checked);
+    };
+    document.getElementById('cc-accept').onclick = function () { decide(o, true); };
+  }
+
+  function show() {
+    if (document.getElementById('cc-overlay')) return;
+    if (!document.getElementById('cc-style')) {
+      var st = document.createElement('style'); st.id = 'cc-style'; st.textContent = css; document.head.appendChild(st);
+    }
+    var o = document.createElement('div'); o.id = 'cc-overlay';
+    var box = document.createElement('div');
+    box.id = 'cc-banner'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Cookie-Einstellungen');
+    o.appendChild(box); document.body.appendChild(o);
+    renderMain(o, box);
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var v = read();
+    if (v === 'granted') onConsentGranted(); else if (v !== 'denied') show();
+    var l = document.getElementById('cookie-settings');
+    if (l) l.addEventListener('click', function (e) { e.preventDefault(); show(); });
+  });
+})();
