@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seit wann ist das so schwer? | Souvea</title>
+<meta name="robots" content="noindex">
+<meta name="facebook-domain-verification" content="3i547vt679aynchf5ufw8qrwh3qw13" />
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin.woff2) format('woff2')}
+@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:200 900;font-display:swap;src:url(assets/fonts/source-serif-4-latin.woff2) format('woff2')}
+/* =========================================================
+   Design-Tokens  (hier Farben der eigenen Marke eintragen)
+   ========================================================= */
+:root{
+  --bg:#F2F2F1; --card:#FFFFFF; --text:#111111; --muted:#4A4A4A; --line:#DADCE0;
+  --navy:#0B2A4A; --green:#66C622; --green-dark:#2E7D32; --green-hover:#256B29;
+  --red:#D64545; --aqua:#EAF6F7; --aqua-line:#7FB9BF; --soft:#FAFAFA;
+  --link:#0D50C5; --mark:#FFF176;
+}
+
+/* =========================================================
+   Basis = MOBILE (bis 699px). Desktop-Overrides weiter unten.
+   ========================================================= */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{max-width:100%;overflow-x:hidden}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  font-size:20px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  -webkit-text-size-adjust:100%;
+}
+a{color:var(--link)}
+img{max-width:100%;display:block;height:auto}
+
+/* ---------- Top-Leiste ---------- */
+.topbar{background:#F7F7F7;border-bottom:1px solid #CDCDCD}
+.topbar .in{max-width:800px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--navy);text-decoration:none;font-size:18px;letter-spacing:-.3px}
+.logo-mark{display:inline-flex;align-items:center;gap:6px}
+.logo-mark i{width:22px;height:22px;border-radius:6px;background:var(--green-dark);display:grid;place-items:center;color:#fff;font-style:normal;font-size:14px;font-weight:800}
+.logo small{display:none;font-weight:600;font-size:11px;color:var(--muted);letter-spacing:.2px;text-transform:uppercase;border-left:1px solid #CDCDCD;padding-left:10px;line-height:1.2}
+/* Logo "Frauengesundheit Heute" (schwarz, Serifenschrift) */
+.logo{gap:0;color:#111;text-decoration:none;font-family:"Source Serif 4",Georgia,"Times New Roman",serif}
+.fh-f{font-size:34px;line-height:1;font-weight:500;padding-right:10px;margin-right:10px;border-right:1px solid #111}
+.fh-name{font-size:15px;line-height:1.15;font-weight:600;letter-spacing:0}
+@media (min-width:700px){.fh-f{font-size:38px}.fh-name{font-size:16.5px}}
+.tag{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+
+/* ---------- Artikel-Karte ---------- */
+.page{max-width:800px;margin:0 0 84px;background:var(--card);padding:14px 16px 28px}
+h1{font-size:30px;line-height:1.15;letter-spacing:-.5px;margin:8px 0 10px;color:var(--navy);font-weight:800}
+h2{font-size:24px;line-height:1.2;letter-spacing:-.3px;margin:34px 0 10px;color:var(--navy);font-weight:800}
+h3{font-size:21px;line-height:1.25;margin:28px 0 10px;color:var(--navy);font-weight:700}
+p{margin:14px 0}
+.page p{font-size:20px;line-height:1.55}
+.page p a{color:var(--green-dark);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;font-weight:700}
+mark{background:var(--mark);color:inherit;padding:0 2px;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+u{text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:2px;text-underline-offset:3px}
+
+.kicker{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+.kicker b{color:var(--navy)}
+.page .lead{font-size:20px;line-height:1.45;color:#222;font-weight:600;margin:0 0 18px}
+
+.author{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 22px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.avatar{width:52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px;flex:none;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);object-fit:cover}
+.author .who{font-size:15px;line-height:1.3;flex:1;min-width:0}
+.author .who b{display:block;font-size:16.5px;color:#303030}
+.author .who span{color:var(--muted)}
+
+/* Intro unter der Headline (kursiv, wie im Manuskript) */
+.intro{margin:0 0 6px}
+.page .subhead{font-size:19px;line-height:1.4;color:var(--muted);font-weight:500;margin:0 0 18px}
+.page .intro p{font-size:20px;line-height:1.45;color:#222;font-weight:600;margin:0 0 12px}
+@media (min-width:700px){.page .intro p{font-size:21px}}
+.page .ps{font-size:19px}
+
+/* Bilder: mobil randlos (full-bleed) */
+figure{margin:16px -16px}
+figure img,.ph{width:100%;border-radius:0;border:1px solid var(--line);border-left:0;border-right:0}
+figcaption{padding:0 16px;font-size:13.5px;line-height:1.45;color:var(--muted);margin-top:8px}
+figcaption b{color:var(--navy);text-transform:uppercase;letter-spacing:.3px}
+
+/* Bild-Platzhalter (durch <img> ersetzen) */
+.ph{position:relative;display:grid;place-items:center;text-align:center;color:#7A8794;font-size:13px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;
+  background:
+    repeating-linear-gradient(135deg,rgba(11,42,74,.035) 0 12px,transparent 12px 24px),
+    linear-gradient(180deg,#EEF1F4,#E3E8ED)}
+.ph span{padding:8px 12px;background:rgba(255,255,255,.75);border-radius:6px;line-height:1.35}
+.r16x9{aspect-ratio:16/9}.r4x3{aspect-ratio:4/3}.r1x1{aspect-ratio:1/1}
+
+/* Studien-/Fakten-Box */
+.studybox{background:var(--aqua);border:1.5px dashed var(--aqua-line);border-radius:8px;padding:14px 16px;margin:20px 0;font-size:18.5px;line-height:1.5}
+.studybox b{display:block;color:var(--navy);font-size:18px;margin-bottom:6px}
+.page .studybox p{margin:8px 0;font-size:18.5px;line-height:1.5}
+
+/* Zitat */
+blockquote{margin:16px 0;padding:12px 16px;border-left:4px solid var(--green);background:var(--soft);font-size:19px;line-height:1.45;font-style:italic;color:#222}
+
+/* Zeitstrahl */
+.timeline{margin:26px 0;padding:6px 0 2px}
+.timeline>h3{font-size:20px;margin:0 0 14px}
+.crit{margin:22px 0;padding-left:52px;position:relative}
+.crit .n{position:absolute;left:0;top:2px;width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;font-size:18px;display:grid;place-items:center}
+.crit h3{margin:0 0 6px;font-size:21px}
+.crit h3 span{font-weight:600;color:var(--muted);font-size:17px}
+.page .crit p{margin:4px 0 0;font-size:19px}
+
+/* Kundenstimmen */
+.quotes{margin:18px 0;padding:0;list-style:none}
+.quotes li{margin:10px 0;padding:10px 12px;border-left:4px solid var(--red);background:var(--soft);font-size:18px;line-height:1.45}
+.quotes li small{display:block;color:var(--muted);font-size:14px;margin-top:6px;text-transform:uppercase;letter-spacing:.3px}
+.stars{color:#F2B01E;letter-spacing:2px;font-size:14px;display:block;margin-bottom:2px}
+
+/* Angebots-Box */
+.cta{margin:26px 0;padding:16px 16px 10px;border:2px solid var(--green-dark);border-radius:10px;background:#fff}
+.cta-head{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.cta-head .ph{width:84px;flex:none;border:1px solid var(--line);border-radius:8px;font-size:10px}
+.cta-head .ph span{padding:4px}
+.cta-head b{display:block;color:var(--navy);font-size:18px;line-height:1.25}
+.price{font-size:15px;color:var(--muted);margin-top:4px}
+.price s{margin-left:6px}
+.price em{display:block;font-style:normal;font-size:14px}
+.price strong{color:var(--green-dark);font-size:22px;letter-spacing:-.4px}
+.method{list-style:none;padding:0;margin:0 0 6px}
+.method li{padding:7px 0 7px 30px;position:relative;font-size:18px;line-height:1.45}
+.method li::before{content:"✓";position:absolute;left:4px;color:var(--green-dark);font-weight:800}
+.btn{display:grid;place-items:center;text-align:center;text-decoration:none;font-weight:800;font-size:18px;padding:16px 14px;min-height:54px;border-radius:6px;margin:14px 0 6px;letter-spacing:-.2px}
+.btn.primary{background:var(--green-dark);color:#fff}
+.btn.primary:hover{background:var(--green-hover)}
+.page .btn-note{text-align:center;font-size:14px;line-height:1.4;color:var(--muted);margin:4px 0 2px}
+
+.ps{border-top:1px solid var(--line);padding-top:16px;margin-top:26px;color:#333}
+.sources{font-size:14.5px;color:var(--muted);line-height:1.5;padding-left:20px}
+.sources li{margin:4px 0}
+
+.site-footer{background:#fff;border-top:1px solid var(--line);color:#4A4A4A;text-align:center;padding:26px 16px 110px;font-size:12.5px;line-height:1.6}
+.site-footer p{margin:0 auto;max-width:800px}
+.site-footer p+p{margin-top:10px}
+.site-footer .disclaimer{margin-bottom:18px}
+.site-footer a{color:#4A4A4A;text-decoration:none;white-space:nowrap}
+.site-footer a:hover{text-decoration:underline}
+
+/* ---------- Sticky-CTA ---------- */
+/* Mobil: Leiste unten  |  Desktop: Pille rechts unten */
+.sticky{display:none}
+.bottombar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));gap:12px;align-items:center;box-shadow:0 -6px 18px rgba(0,0,0,.08)}
+.bottombar .note{flex:none;text-align:center;line-height:1}
+.bottombar .note b{display:block;font-size:20px;color:var(--green-dark);letter-spacing:-.5px}
+.bottombar .note span{font-size:9.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.bottombar a{flex:1;background:var(--green-dark);color:#fff;text-decoration:none;font-weight:800;font-size:15.5px;text-align:center;padding:13px 10px;border-radius:8px;min-height:48px;display:grid;place-items:center}
+.sticky,.bottombar{opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}
+body.cta-on .sticky,body.cta-on .bottombar{opacity:1;transform:none;pointer-events:auto}
+
+/* =========================================================
+   Desktop / Tablet (ab 700px)
+   ========================================================= */
+@media (min-width:700px){
+  body{font-size:19px;line-height:1.5}
+  .logo small{display:block}
+  .page{margin:20px auto 40px;padding:28px 40px 48px}
+  h1{font-size:34px;line-height:1.15;margin:12px 0 14px}
+  h2{font-size:26px;margin:34px 0 10px}
+  h3{font-size:22px}
+  .page p{font-size:18.5px;line-height:1.6}
+  .page .lead{font-size:21px}
+  .kicker{font-size:13px;gap:8px 14px}
+  .author{flex-wrap:nowrap;gap:12px}
+  .avatar{width:46px;height:46px;font-size:15px}
+  figure{margin:22px 0}
+  figure img,.ph{border-radius:6px;border:1px solid var(--line)}
+  figcaption{padding:0;font-size:13px;text-transform:uppercase;letter-spacing:.4px}
+  .studybox,.page .studybox p{font-size:17.5px}
+  blockquote{font-size:18px}
+  .crit{padding-left:64px}
+  .crit .n{width:48px;height:48px;font-size:22px}
+  .page .crit p{font-size:17.5px}
+  .quotes li{font-size:17px;padding:12px 16px}
+  .quotes li small{font-size:13px}
+  .method li{font-size:17px}
+  .btn{font-size:17px;padding:14px 18px;min-height:0}
+  .sources{font-size:13.5px}
+  .site-footer{padding-bottom:40px}
+  .bottombar{display:none}
+  .sticky{display:block;position:fixed;right:14px;bottom:14px;z-index:50;background:var(--green-dark);color:#fff;text-decoration:none;font-weight:800;font-size:14px;padding:12px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+  .sticky:hover{background:var(--green-hover)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sticky,.bottombar{transition:none}}
+</style>
+</head>
+<body>
+
+<!-- Sticky-CTA: erscheint, sobald die erste Angebots-Box sichtbar war -->
+<a class="sticky" href="https://angebot.souvea.de/">Verfügbarkeit prüfen →</a>
+<div class="bottombar" aria-label="Angebot">
+  <div class="note"><b>90 Tage</b><span>Garantie</span></div>
+  <a href="https://angebot.souvea.de/">Verfügbarkeit prüfen →</a>
+</div>
+
+<div class="topbar">
+  <div class="in">
+    <span class="logo" aria-label="Frauengesundheit Heute"><span class="fh-f">F</span><span class="fh-name">Frauengesundheit<br>Heute</span></span>
+    <span class="tag">Anzeige</span>
+  </div>
+</div>
+
+<main class="page">
+
+  <div class="kicker"><b>Erfahrungsbericht</b><span>Veröffentlicht 08.12.2026</span></div>
+
+  <h1>Seit wann ist das so schwer?</h1>
+  <p class="subhead">„Sie sind 46, das ist normal“, sagten mir zwei Ärzte. Erst eine einzige Frage meiner Ernährungsberaterin erklärte, warum mir alles plötzlich so schwerfiel.</p>
+
+  <div class="intro">
+    <p>Ich weiß noch genau, wann ich aufgehört habe, darüber nachzudenken.</p>
+    <p>Morgens in der Küche. Marmeladenglas. Ich musste zweimal ansetzen. Meine Tochter stand daneben. Sie hat es gesehen, nichts gesagt. Ich auch nicht.</p>
+    <p>Irgendwann macht man das einfach nicht mehr zum Thema.</p>
+    <p>Kurz danach fragte sie, ob wir am Wochenende zum See fahren. Ich habe nein gesagt. Nicht weil ich keine Lust hatte. Sondern weil ich nicht wusste, ob ich die Kraft dafür haben würde.</p>
+    <p>Das war der Moment, in dem ich merkte: Ich plane mein Leben nicht mehr um das, was ich möchte. Ich plane es um das, was ich noch kann.</p>
+  </div>
+
+  <div class="author">
+    <img class="avatar" src="images/susanne.jpg" alt="Susanne M." width="52" height="52">
+    <div class="who"><b>Susanne M., 51, Lehrerin aus Hannover</b><span>Protokoll: Mathilde Groß, Female Health Expert · Senior-Editor · Frauengesundheit Heute</span></div>
+  </div>
+
+  <figure>
+    <img src="images/bild1-kueche.jpg" alt="Susanne versucht in der Küche ein Marmeladenglas zu öffnen, ihre Tochter schaut zu" width="1344" height="756">
+    <figcaption><b>Bild 1:</b> Morgens in der Küche. Ich musste zweimal ansetzen. Meine Tochter hat es gesehen.</figcaption>
+  </figure>
+
+  <p>Ich bin Lehrerin. Ich stehe seit 23 Jahren vor Klassen. Ich habe Abiturprüfungen mitgeschrieben, Elternabende moderiert und gleichzeitig meine Mutter gepflegt. Ich bin jemand, der funktioniert.</p>
+  <p><b>Bis ich es nicht mehr war.</b></p>
+  <p>Nicht von einem Tag auf den anderen. Schleichend. So, wie man im Winter nicht merkt, wann es dunkel wird. Es ist hell, und dann ist es dunkel, und man weiß nicht genau, wann das passiert ist.</p>
+
+  <h2>Wie es angefangen hat und warum ich es lange ignoriert habe</h2>
+  <p>Die erste Veränderung, die mir aufgefallen ist: Ich schaffte es nach der Schule nicht mehr, noch etwas zu erledigen. Früher bin ich nach Hause gefahren, habe noch Einkäufe gemacht, gekocht, die Post sortiert. Irgendwann um halb fünf landete ich auf dem Sofa und stand erst wieder auf, wenn mein Mann nach Hause kam.</p>
+  <p>Ich habe es auf den Stress geschoben. Dann auf die Jahreszeit. Dann auf das Alter.</p>
+  <p>Mein Frauenarzt, damals vor vier Jahren: „Sie sind 46. Das ist normal.“</p>
+  <p>Meine Hausärztin: Blutbild unauffällig. Schilddrüse in Ordnung. „Sie schlafen zu wenig und haben zu viel Stress.“</p>
+  <p>Ich nickte. Man nickt, wenn eine Ärztin das sagt.</p>
+
+  <figure>
+    <img src="images/bild2-wanderschuhe.jpg" alt="Schmutzige Wanderschuhe und ein Rucksack am Haken im Flur" width="1152" height="864" loading="lazy">
+    <figcaption><b>Bild 2:</b> Meine letzte Wanderung vor der Pause. Drei Stunden, flaches Gelände. Ich bin am nächsten Tag nicht aus dem Bett gekommen.</figcaption>
+  </figure>
+
+  <h2>Was die Erschöpfung Stück für Stück mitgenommen hat</h2>
+  <p>Ich hatte eine Liste im Kopf. Sachen, die ich „irgendwann“ wieder machen würde. Die Wandergruppe mit meiner Schwester. Das Wochenende in Amsterdam, das wir seit zwei Jahren verschieben. Zumba, seit Herbst 2023 nicht mehr gegangen: „zu müde nach der Arbeit.“</p>
+  <p>Was ich nicht auf der Liste hatte: die kleinen Dinge. Dass ich beim Einkaufen den Parkplatz nah wählte, nicht weit. Dass ich beim Kochen einen Stuhl in die Küche holte. Dass ich am Elternabend auf dem Parkplatz noch zehn Minuten im Auto saß, bevor ich rein konnte.</p>
+  <p><b>Kennen Sie das?</b> Wenn man anfängt, seinen Tag so zu bauen, dass möglichst wenig Kraft draufgeht?</p>
+  <p>Mein Mann hat es als Erster ausgesprochen. Er hat nicht etwas Böses gesagt. Er hat mich angeschaut und gesagt: „Du bist irgendwie kleiner geworden.“ Er meinte nicht die Körpergröße.</p>
+  <p>Er hatte recht.</p>
+
+  <figure>
+    <img src="images/bild3-stuhl.jpg" alt="Ein Holzstuhl mit Strickjacke mitten in der schmalen Küche" width="1152" height="864" loading="lazy">
+    <figcaption><b>Bild 3:</b> Der Stuhl in der Küche. Den habe ich irgendwann reingestellt, ohne es groß zu bemerken.</figcaption>
+  </figure>
+
+  <h2>Die Frage, die vier Jahre lang niemand gestellt hat</h2>
+  <p>Ich war bei einer Ernährungsberaterin, nicht wegen der Müdigkeit, sondern weil ich trotz unveränderter Ernährung zunahm. Sie fragte nach meinem Alltag. Ich erzählte. Irgendwann sagte sie:</p>
+  <p><b>„Seit wann haben Sie keine Periode mehr?“</b></p>
+  <p>Ich rechnete nach. Seit gut vier Jahren, ungefähr. Sie sagte: „Und seit wann fühlen Sie sich so?“ Ich sagte: seit gut vier Jahren, ungefähr.</p>
+  <p>Sie hat mich angeschaut. „Frau M., das ist kein Zufall. Und das hat Ihnen noch niemand so erklärt, oder?“</p>
+
+  <h2>„Ihr Körper hat nicht weniger Willenskraft. Er hat weniger Strom.“</h2>
+  <p>Sie nahm ein Blatt Papier und zeichnete eine Zelle.</p>
+  <p>„Stellen Sie sich jede Muskelzelle Ihres Körpers als ein kleines Kraftwerk vor. Dieses Kraftwerk hat einen Energiespeicher. Der wird ständig nachgefüllt und wieder verbraucht. So lange das funktioniert, haben Sie die Kraft für alles: Treppe steigen, einen langen Tag durchhalten, abends noch klar denken.“</p>
+  <p>„Der Stoff, der diesen Speicher bildet, heißt Kreatin. Frauen haben davon von Natur aus weniger als Männer: rund 70 bis 80 Prozent des Speichers, den ein Mann hat. Und ab Mitte dreißig, verstärkt in den Wechseljahren, füllt der Körper diesen Speicher schlechter nach.“</p>
+  <p>Ich sagte: Kreatin, ist das nicht das Zeug aus dem Fitnessstudio?</p>
+  <blockquote>Sie lächelte. „Genau das denken alle. Kreatin ist kein Fitnessmittel. Es ist der Energiestoff jeder Zelle, die schnell Strom braucht. Ihr Herz. Ihr Gehirn. Ihre Muskeln. Der Grund, warum Sie nachmittags wegsacken, warum die Treppe mehr anstrengt als früher, warum der Name nicht einfällt: Das ist nicht Alter. Das ist ein Speicher, der nicht mehr voll ist.“</blockquote>
+
+  <figure>
+    <img src="images/bild5-zeichnung.jpg" alt="Handzeichnung: volle Batterie, Pfeil, fast leere Batterie" width="1344" height="1008" loading="lazy">
+    <figcaption><b>Bild 4:</b> Die Zeichnung. Links der volle Speicher. Rechts wie er aussieht, wenn er nicht mehr nachgefüllt wird.</figcaption>
+  </figure>
+
+  <div class="studybox">
+    <b>Was die Untersuchungen zeigen</b>
+    <p>Sie zeigte mir eine Untersuchung an Frauen zwischen 58 und 71: Nach einer Woche zellulärer Kreatin-Unterstützung drückten sie an der Beinpresse messbar mehr und standen schneller vom Stuhl auf. Und eine andere Auswertung: Bei Frauen, die Kreatin einnahmen, verbesserten sich Konzentration und die Fähigkeit, mentale Aufgaben durchzuhalten, deutlicher als in der Vergleichsgruppe.</p>
+  </div>
+  <p>„Das Gehirn läuft auf demselben System wie der Muskel“, sagte sie. „Deshalb ist Brain Fog bei dieser Zielgruppe kein anderes Thema. Es ist dasselbe Thema.“</p>
+
+  <h2>„Und warum nicht einfach aus der Drogerie?“</h2>
+  <p>Das habe ich gefragt. Sie hat genickt, als hätte sie das erwartet.</p>
+  <p>„Kreatin ins Blut zu bekommen schafft jede Dose. Aber im Blut nützt es niemandem. Es muss in die Zelle. Und dieser Transport ist der Engpass.“</p>
+  <p>Sie erklärte: Die Nährstoffkombination entscheidet, wie viel im Zellspeicher ankommt. Das Kreatin muss in der richtigen Form vorliegen: Kreatin-Monohydrat, mikronisiert, damit es sich löst und nicht im Körper verpufft. Und es braucht die richtigen Co-Faktoren: B-Vitamine, die den Energiestoffwechsel der Zelle aktiv unterstützen, und Vitamin D3, das für die Muskelfunktion mitverantwortlich ist.</p>
+  <p>„Eine normale Dosis günstiges Kreatin-Pulver, ohne diese Kombination, bringt das Kreatin bis vor die Tür der Zelle. <u>Die Tür bleibt trotzdem zu.</u>“</p>
+
+  <p>Sie schrieb mir auf, worauf ich achten soll: Kreatin-Monohydrat, mikronisiert. Dazu B6, B12, Pantothensäure und Vitamin D3 in derselben Portion. Reinheitszertifiziert, keine Füllstoffe, keine Süßungsmittel. Eine Marke, die für diese Zielgruppe entwickelt wurde, nicht eine Sportmarke mit Frauen-Etikett.</p>
+  <p>„Und geben Sie dem Körper drei Monate. Nicht drei Wochen. Ich sage Ihnen jetzt schon: In den ersten zehn Tagen passiert scheinbar nichts. Das täuscht.“</p>
+  <p><b>Ich habe danach ein Präparat gefunden, das genau diese Punkte erfüllt. <a href="https://angebot.souvea.de/" id="cta-text1">Hier können Sie es sich ansehen →</a></b><br>
+  Wie es mir in den ersten Wochen damit ging, erzähle ich unten.</p>
+
+  <h2>Sie hatte recht mit den zehn Tagen</h2>
+  <p>Ich habe Souvea Alltagsenergie bestellt. Ein Pulver, geschmacksneutral, ein Messlöffel am Morgen in den Kaffee. Man schmeckt nichts.</p>
+  <p>Tag eins bis sieben: nichts. Dieselbe Treppe, dieselbe Müdigkeit um vier. Am achten Tag habe ich den Beutel fast in den Schrank gestellt.</p>
+  <p>Was ich in dieser Zeit nicht damit verbunden habe: Ich saß am Mittwochabend um halb acht noch am Schreibtisch und korrigierte Hefte. Nicht weil ich musste. Weil ich einfach weitergemacht habe, ohne es zu merken.</p>
+  <p>Meine Ernährungsberaterin hat später gesagt: „Der Kopf merkt es als Erstes. Die Muskeln kommen eine Woche später.“</p>
+
+  <figure>
+    <img src="images/bild7-notizbuch.jpg" alt="Offenes Notizbuch: Woche 1: müde, müde, müde. Woche 3: gestern Abend noch Spaziergang" width="1152" height="864" loading="lazy">
+    <figcaption><b>Bild 5:</b> Das Notizbuch, in das ich angefangen habe, die Tage aufzuschreiben. Erste Einträge: müde, müde, müde. Woche drei: gestern Abend noch Spaziergang.</figcaption>
+  </figure>
+
+  <div class="timeline">
+    <h3>Wie es weiterging, Woche für Woche</h3>
+    <div class="crit"><div class="n">2</div><h3>Woche 2</h3><p>Ich bin zweimal wach geworden statt viermal. Ich habe es auf kühlere Nächte geschoben.</p></div>
+    <div class="crit"><div class="n">3</div><h3>Woche 3</h3><p>Ich bin nach der Schule nach Hause gefahren und habe Einkäufe gemacht, gekocht, die Post sortiert. Wie früher. Ich habe es erst beim Einschlafen gemerkt.</p></div>
+    <div class="crit"><div class="n">4</div><h3>Woche 4</h3><p>Meine Tochter fragte am Samstag, ob wir zum See fahren. Ich habe ja gesagt.</p></div>
+    <div class="crit"><div class="n">7</div><h3>Woche 7</h3><p>Ich habe meiner Schwester geschrieben, dass ich im September bei der Wandergruppe dabei bin. Sie hat zurückgeschrieben: „Wer bist du und was hast du mit meiner Schwester gemacht?“</p></div>
+  </div>
+
+  <figure>
+    <img src="images/bild8-wandergruppe.jpg" alt="Fünf Frauen mit Rucksäcken wandern von hinten gesehen auf einem Waldweg" width="1344" height="756" loading="lazy">
+    <figcaption><b>Bild 6:</b> Der September. Woche drei der Wandergruppe. Das bin ich in der Mitte.</figcaption>
+  </figure>
+
+  <h2>Der Test, den ich nicht geplant hatte</h2>
+  <p>In den Herbstferien haben wir das Amsterdam-Wochenende endlich gemacht. Und weil wir schon unterwegs waren, sind wir danach noch eine Woche an die Nordsee gefahren. Zwei Wochen. Der Beutel stand zu Hause im Schrank, ich hatte ihn schlicht vergessen.</p>
+  <p>Erste Woche: nichts Auffälliges. Zweite Woche: das Nachmittagstief war wieder da. Am letzten Abend bin ich als Erste in die Ferienwohnung gegangen, während mein Mann noch am Strand saß.</p>
+  <p>Zu Hause habe ich weitergemacht. Nach drei Wochen war es wieder wie vor der Reise.</p>
+  <p>Meine Ernährungsberaterin sagte nur: „Sie haben gerade Ihre eigene Auswertung gemacht.“</p>
+  <p><b>Ein Placebo-Effekt hört nicht auf zu wirken, weil man den Koffer falsch gepackt hat.</b></p>
+
+  <h2>Was ich nehme und woran Sie es erkennen</h2>
+  <p>Es heißt <b>Souvea Alltagsenergie</b>. Auf der Packung steht nichts von Wechseljahren und nichts von Erschöpfung. Es wird als tägliches Kreatin für Frauen ab 35 beschrieben, für mehr Kraft und Energie im Alltag. Genau deshalb wäre ich vor zwei Jahren daran vorbeigelaufen.</p>
+  <p><b>Was in der Portion steckt:</b> 4.950 mg Kreatin-Monohydrat, mikronisiert. Dazu Vitamin B6, B12 und Pantothensäure, die zur Verringerung von Müdigkeit und Ermüdung beitragen. Und Vitamin D3 für die normale Muskelfunktion. Reinheitszertifiziert, ohne Zucker, ohne Füllstoffe, vegan. Ein Messlöffel, in Kaffee, Joghurt oder Wasser, jeden Morgen.</p>
+
+  <!-- ANGEBOTS-BOX #1 (löst die Sticky-Leiste aus) -->
+  <div class="cta" id="angebot">
+    <ul class="method">
+      <li>Dreimonatskur ab 0,90 € pro Tag</li>
+      <li>Premium-Versand, Lieferung aus Deutschland</li>
+      <li>90 Tage Geld-zurück-Garantie, ohne Rücksendung, ohne Begründung</li>
+      <li>Ohne Zucker. Ohne Füllstoffe. Vegan. Reinheitszertifiziert.</li>
+    </ul>
+    <a class="btn primary" id="cta1" href="https://angebot.souvea.de/">Verfügbarkeit für 90 Tage prüfen →</a>
+  </div>
+
+  <h2>Was mich die vier Jahre wirklich gekostet haben</h2>
+  <p>Die Zumba-Mitgliedschaft, die ich nicht mehr genutzt habe. Das Amsterdam-Wochenende, zweimal verschoben. Die Wandergruppe, ein ganzes Jahr nicht. Abende, an denen mein Mann alleine auf dem Sofa saß, weil ich schon um acht ins Bett musste.</p>
+  <p>Ich habe das nie in Euro zusammengerechnet. Aber ich habe es gezählt.</p>
+  <p>Die 90-Tage-Kur kostet 81,00 Euro, das sind 90 Cent am Tag. Ich rate zu den drei Monaten, nicht wegen des Rabatts, sondern weil die Ernährungsberaterin recht hatte: In den ersten zehn Tagen wollen Sie aufhören. Zwischen Woche vier und sieben passiert das meiste.</p>
+
+  <h2>Andere Frauen, dieselbe Reihenfolge</h2>
+  <p>Seit ich darüber rede (in der Schule, in der Wandergruppe, mit meiner Schwester), höre ich immer dieselbe Geschichte.</p>
+  <ul class="quotes">
+    <li>„Bei mir fing es mit 44 an. Erst dachte ich, es ist der Job. Dann dachte ich, ich bin eben kein Morgenmensch mehr. In Woche fünf habe ich morgens aufgeräumt und danach noch Sport gemacht. Das kannte ich seit Jahren nicht mehr.“<small>Renate · 49 · Verwaltungsleiterin</small></li>
+    <li>„Ich hatte schon Eisen, Magnesium und zwei Wochen Kur hinter mir. Nichts hielt. Ich hab es nur probiert, weil ich das Geld zurückbekommen hätte. Ich hab's nicht gebraucht.“<small>Martina · 53 · Selbstständige</small></li>
+    <li>„Ich dachte, ich brauche Urlaub. Ich brauchte das hier.“<small>Claudia · 47 · Grundschullehrerin</small></li>
+  </ul>
+  <p>Keine von ihnen redet von einem Wunder. Alle reden von Wochen. Und alle sagen denselben Satz: <b>Warum hat mir das niemand früher gesagt?</b></p>
+
+  <h2>Warum Ihnen das niemand gesagt hat</h2>
+  <p>Kreatin wurde 30 Jahre lang an jungen Männern erforscht und an junge Männer vermarktet. Auf der Dose war ein Bodybuilder. Keine Frau mit 48 kam auf die Idee, dass es um sie gehen könnte.</p>
+  <p>Dabei ist die Gruppe mit dem größten Nachfüllbedarf eine andere: Frauen ab 35, deren zelluläre Energiespeicher kleiner starten und weniger effizient aufgefüllt werden. Genau die Gruppe, die nie gefragt wurde.</p>
+  <p>Meine Ernährungsberaterin hat es so zusammengefasst: „Frauengesundheit war jahrzehntelang untererforscht. Das ist nicht Ihre Schuld. Und es ist kein Grund, sich damit abzufinden.“</p>
+
+  <h2>Was passiert, wenn Sie nichts ändern</h2>
+  <p>Die Speicher füllen sich nicht von alleine besser. Wer zehn Jahre wartet, wartet nicht auf nichts. Er wartet, während Muskelmasse abbaut, die Regeneration langsamer wird und das Fenster, in dem der Körper auf zelluläre Unterstützung besonders gut anspricht, kleiner wird.</p>
+  <p>Ich wäre nicht zu dem Schluss gekommen, wenn mich nicht jemand gefragt hätte, wann die Periode aufgehört hat. Und wann die Erschöpfung angefangen hat.</p>
+
+  <h2>Wenn es bei Ihnen nichts bringt</h2>
+  <p>Dann schreiben Sie eine E-Mail und bekommen Ihr Geld zurück. Sie müssen nichts zurückschicken, nicht begründen. 90 Tage Garantie, genauso lang, wie die Kur läuft. Damit das Risiko bei uns liegt, nicht bei Ihnen.</p>
+  <p>Ich empfehle Ihnen etwas, das nichts kostet, bevor Sie bestellen. Nehmen Sie Ihren Kalender. Schauen Sie nach, wann Sie sich zuletzt ohne Grund energielos gefühlt haben und ob noch etwas anderes in diesem Jahr aufgehört hat.</p>
+  <p>Wenn diese beiden Daten näher beieinanderliegen, als Sie dachten: Dann haben Sie gerade selbst eine Frage beantwortet, die vier Jahre niemand gestellt hat.</p>
+
+  <!-- ANGEBOTS-BOX #2 -->
+  <div class="cta">
+    <ul class="method">
+      <li>Dreimonatskur 81,00 € statt 119,97 €, rund 0,90 € am Tag</li>
+      <li>Gratis Versand, Lieferung aus Deutschland</li>
+      <li>90 Tage Geld-zurück-Garantie, ohne Rücksendung, genauso lang wie die Kur</li>
+      <li>Ohne Zucker. Ohne Füllstoffe. Vegan. Reinheitszertifiziert.</li>
+    </ul>
+    <a class="btn primary" href="https://angebot.souvea.de/">Verfügbarkeit für 90 Tage prüfen →</a>
+  </div>
+
+  <p class="ps"><i><b>P.S.</b> Meine Tochter hat am See ein Foto gemacht. Ich stehe drin, mitten im Wasser, lache. Sie hat es mir geschickt mit dem Text: „Das ist meine Mama.“ Ich habe es meiner Ernährungsberaterin gezeigt. Sie hat zurückgeschrieben: Sagen Sie es weiter.</i></p>
+</main>
+
+<footer class="site-footer">
+  <p class="disclaimer">Anzeige. Erfahrungsbericht einer Kundin, aufgezeichnet von der Redaktion. Individuelle Erfahrungen können abweichen. Nahrungsergänzungsmittel sind kein Ersatz für eine ausgewogene, abwechslungsreiche Ernährung und eine gesunde Lebensweise.</p>
+  <p>Copyright © Frauengesundheit Heute 2026</p>
+  <p>Frauengesundheit Heute ist ein Angebot von Souvea</p>
+  <p><a href="impressum.html">Impressum</a> &nbsp;·&nbsp; <a href="datenschutz.html">Datenschutzerklärung</a> &nbsp;·&nbsp; <a href="#" id="cookie-settings">Cookie-Einstellungen</a></p>
+</footer>
+
+<script>
+(function(){
+  var t=document.getElementById('cta1'), b=document.body;
+  function on(){b.classList.add('cta-on')}
+  if(!t) return;
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){on();io.disconnect()}})},{threshold:.15});
+    io.observe(t);
+  } else { on(); }
+})();
+</script>
+<script src="assets/consent.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
