@@ -25,7 +25,7 @@
       var h = document.documentElement;
       if ((h.scrollTop + window.innerHeight) / h.scrollHeight >= 0.5) {
         vcSent = true;
-        fbq('track', 'ViewContent', { content_name: 'Advertorial Seit wann ist das so schwer' });
+        fbq('track', 'ViewContent', { content_name: 'Advertorial Kraft Marmeladenglas' });
         window.removeEventListener('scroll', checkScroll);
       }
     }
@@ -33,7 +33,7 @@
     checkScroll();
 
     // Klick auf einen Shop-Button
-    var ctas = document.querySelectorAll('a[href^="https://angebot.souvea.de"]');
+    var ctas = document.querySelectorAll('.cta-button');
     for (var i = 0; i < ctas.length; i++) {
       ctas[i].addEventListener('click', function (e) {
         fbq('track', 'Lead', { content_name: e.currentTarget.textContent.trim() });
@@ -46,7 +46,7 @@
 
   var G = '#326C53';
   var css = '#cc-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9998;display:flex;align-items:center;justify-content:center;padding:16px}'
-    + '#cc-banner{background:#fff;color:#2b2b2b;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.25);padding:24px 22px 20px;width:100%;max-width:560px;font-family:inherit;font-size:14px;line-height:1.55;text-align:center}'
+    + '#cc-banner{background:#fff;color:#2b2b2b;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.25);padding:24px 22px 20px;width:100%;max-width:560px;font-family:Poppins,sans-serif;font-size:14px;line-height:1.55;text-align:center}'
     + '#cc-banner p{margin:0 0 18px;color:#3a3a3a}'
     + '#cc-banner a{color:#000;text-decoration:underline}'
     + '#cc-banner .cc-link{display:inline-block;background:none;border:none;font-family:inherit;font-size:15px;font-weight:600;color:#000;cursor:pointer;margin:0 0 16px;padding:4px 8px}'
