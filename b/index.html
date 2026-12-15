@@ -410,5 +410,23 @@ body.cta-on .sticky,body.cta-on .bottombar{opacity:1;transform:none;pointer-even
 </script>
 <script src="assets/consent.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
+   <!-- Souvea: fbclid und UTM-Parameter vom Artikel an die Salespage weitergeben.
+     Einfügen im Artikel (frauengesundheit-heute.de/b) direkt vor </body>. -->
+<script>
+(function () {
+  var keys = ['fbclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+  var p = new URLSearchParams(location.search);
+  document.querySelectorAll('a[href*="angebot.souvea.de"]').forEach(function (a) {
+    try {
+      var u = new URL(a.href);
+      keys.forEach(function (k) {
+        if (p.get(k) && !u.searchParams.has(k)) u.searchParams.set(k, p.get(k));
+      });
+      a.href = u.toString();
+    } catch (e) {}
+  });
+})();
+</script>
+
 </body>
 </html>
