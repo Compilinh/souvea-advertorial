@@ -1,1276 +1,439 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>„Machst du mal?“ Das Marmeladenglas ging nicht auf | Souvea</title>
+<meta name="robots" content="noindex">
 <meta name="facebook-domain-verification" content="3i547vt679aynchf5ufw8qrwh3qw13" />
-<title>Kraft ab 40: Es fängt mit einem Marmeladenglas an | Frauengesundheit Heute</title>
-<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  :root {
-    --cream: #FFFFFF;
-    --white: #F7F5F1;
-    --black: #000000;
-    --teal-dark: #14353F;
-    --green-cta: #326C53;
-    --green-cta-hover: #285944;
-    --muted: #54595F;
-    --gray-text: #7A7A7A;
-    --box-border: #E2DED5;
-    --warning-red: #B23A3A;
-  }
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin.woff2) format('woff2')}
+@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:200 900;font-display:swap;src:url(assets/fonts/source-serif-4-latin.woff2) format('woff2')}
+/* =========================================================
+   Design-Tokens  (hier Farben der eigenen Marke eintragen)
+   ========================================================= */
+:root{
+  --bg:#F2F2F1; --card:#FFFFFF; --text:#111111; --muted:#4A4A4A; --line:#DADCE0;
+  --navy:#0B2A4A; --green:#66C622; --green-dark:#2E7D32; --green-hover:#256B29;
+  --red:#D64545; --aqua:#EAF6F7; --aqua-line:#7FB9BF; --soft:#FAFAFA;
+  --link:#0D50C5; --mark:#FFF176;
+}
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+/* =========================================================
+   Basis = MOBILE (bis 699px). Desktop-Overrides weiter unten.
+   ========================================================= */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{max-width:100%;overflow-x:hidden}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  font-size:20px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  -webkit-text-size-adjust:100%;
+}
+a{color:var(--link)}
+img{max-width:100%;display:block;height:auto}
 
-  body {
-    font-family: 'Poppins', sans-serif;
-    background: var(--cream);
-    color: var(--black);
-    line-height: 1.7;
-    font-size: 16px;
-  }
+/* ---------- Top-Leiste ---------- */
+.topbar{background:#F7F7F7;border-bottom:1px solid #CDCDCD}
+.topbar .in{max-width:800px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--navy);text-decoration:none;font-size:18px;letter-spacing:-.3px}
+.logo-mark{display:inline-flex;align-items:center;gap:6px}
+.logo-mark i{width:22px;height:22px;border-radius:6px;background:var(--green-dark);display:grid;place-items:center;color:#fff;font-style:normal;font-size:14px;font-weight:800}
+.logo small{display:none;font-weight:600;font-size:11px;color:var(--muted);letter-spacing:.2px;text-transform:uppercase;border-left:1px solid #CDCDCD;padding-left:10px;line-height:1.2}
+/* Logo "Frauengesundheit Heute" (schwarz, Serifenschrift) */
+.logo{gap:0;color:#111;text-decoration:none;font-family:"Source Serif 4",Georgia,"Times New Roman",serif}
+.fh-f{font-size:34px;line-height:1;font-weight:500;padding-right:10px;margin-right:10px;border-right:1px solid #111}
+.fh-name{font-size:15px;line-height:1.15;font-weight:600;letter-spacing:0}
+@media (min-width:700px){.fh-f{font-size:38px}.fh-name{font-size:16.5px}}
+.tag{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
 
-  a { color: inherit; }
+/* ---------- Artikel-Karte ---------- */
+.page{max-width:800px;margin:0 0 84px;background:var(--card);padding:14px 16px 28px}
+h1{font-size:30px;line-height:1.15;letter-spacing:-.5px;margin:8px 0 10px;color:var(--navy);font-weight:800}
+h2{font-size:24px;line-height:1.2;letter-spacing:-.3px;margin:34px 0 10px;color:var(--navy);font-weight:800}
+h3{font-size:21px;line-height:1.25;margin:28px 0 10px;color:var(--navy);font-weight:700}
+p{margin:14px 0}
+.page p{font-size:20px;line-height:1.55}
+.page p a{color:var(--green-dark);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;font-weight:700}
+mark{background:var(--mark);color:inherit;padding:0 2px;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+u{text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:2px;text-underline-offset:3px}
 
-  /* ─── AD LABEL ─── */
-  .ad-label {
-    text-align: center;
-    font-size: 11px;
-    letter-spacing: 1px;
-    color: var(--gray-text);
-    padding: 6px 0;
-    background: var(--white);
-  }
+.kicker{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+.kicker b{color:var(--navy)}
+.page .lead{font-size:20px;line-height:1.45;color:#222;font-weight:600;margin:0 0 18px}
 
-  /* ─── TOP BAR ─── */
-  .top-bar {
-    background: var(--teal-dark);
-    padding: 14.5px 20px;
-  }
-  .top-bar-ad {
-    background: #fff;
-    padding: 6px 20px;
-    color: #4A4A4A;
-    font-size: 12px;
-    font-weight: 400;
-  }
-  .top-bar-ad-inner { max-width: 720px; margin: 0 auto; }
-  .top-bar-inner {
-    max-width: 720px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-  .top-bar-right {
-    margin-left: auto;
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    color: #fff;
-    pointer-events: none;
-    user-select: none;
-    cursor: default;
-  }
-  .top-bar-right .login {
-    font-weight: 600;
-    font-size: 14px;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .top-bar-right svg { width: 26px; height: 22px; display: block; }
-  .top-bar-right.social { gap: 6px; }
-  .top-bar-right .soc {
-    width: 38px; height: 38px; background: #fff; border-radius: 4px;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .top-bar-right .soc svg { width: 20px; height: 20px; fill: var(--teal-dark); }
-  .top-bar .logo-img {
-    width: 47px;
-    height: 47px;
-    display: block;
-  }
-  .wordmark { display: flex; align-items: center; gap: 12px; color: #fff; height: 47px; }
-  .wordmark .wm-f {
-    font-family: 'Times New Roman', Times, serif; font-size: 50px; line-height: 1;
-    font-weight: 400; padding-right: 12px; border-right: 1px solid rgba(255,255,255,0.35);
-  }
-  .wordmark .wm-text {
-    font-family: Georgia, 'Times New Roman', serif; font-size: 17px; line-height: 1.15; letter-spacing: 0.01em;
-  }
-  .top-bar .brand {
-    font-family: Georgia, 'Times New Roman', serif;
-    color: #fff;
-    font-size: 15px;
-    letter-spacing: 0.04em;
-    white-space: nowrap;
-    text-transform: uppercase;
-  }
-  .top-bar .sub {
-    font-weight: 400;
-    color: var(--gray-text);
-    font-size: 12px;
-  }
+.author{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 22px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.avatar{width:52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px;flex:none;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);object-fit:cover}
+.author .who{font-size:15px;line-height:1.3;flex:1;min-width:0}
+.author .who b{display:block;font-size:16.5px;color:#303030}
+.author .who span{color:var(--muted)}
 
-  /* ─── HERO ─── */
-  .hero {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 40px 20px 28px;
-  }
-  .hero-tag {
-    font-size: 12px;
-    font-weight: 400;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--gray-text);
-    margin-bottom: 16px;
-    display: block;
-  }
-  h1 {
-    font-size: clamp(26px, 5vw, 35px);
-    line-height: 1.3;
-    color: var(--black);
-    margin-bottom: 16px;
-    font-weight: 600;
-  }
-  .subheadline {
-    font-size: 17px;
-    color: var(--muted);
-    line-height: 1.6;
-    margin-bottom: 22px;
-    font-style: italic;
-    font-weight: 400;
-  }
-  .byline {
-    font-size: 12.5px;
-    color: var(--gray-text);
-    border-top: 1px solid var(--box-border);
-    padding-top: 14px;
-  }
+/* Intro unter der Headline (kursiv, wie im Manuskript) */
+.intro{margin:0 0 6px}
+.page .subhead{font-size:19px;line-height:1.4;color:var(--muted);font-weight:500;margin:0 0 18px}
+.page .intro p{font-size:20px;line-height:1.45;color:#222;font-weight:600;margin:0 0 12px}
+@media (min-width:700px){.page .intro p{font-size:21px}}
+.page .ps{font-size:19px}
 
-  /* ─── CONTENT ─── */
-  .content {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 8px 20px 40px;
-  }
+/* Bilder: mobil randlos (full-bleed) */
+figure{margin:16px -16px}
+figure img,.ph{width:100%;border-radius:0;border:1px solid var(--line);border-left:0;border-right:0}
+figcaption{padding:0 16px;font-size:13.5px;line-height:1.45;color:var(--muted);margin-top:8px}
+figcaption b{color:var(--navy);text-transform:uppercase;letter-spacing:.3px}
 
-  .content p {
-    margin-bottom: 20px;
-    color: var(--muted);
-    font-size: 16.5px;
-  }
+/* Bild-Platzhalter (durch <img> ersetzen) */
+.ph{position:relative;display:grid;place-items:center;text-align:center;color:#7A8794;font-size:13px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;
+  background:
+    repeating-linear-gradient(135deg,rgba(11,42,74,.035) 0 12px,transparent 12px 24px),
+    linear-gradient(180deg,#EEF1F4,#E3E8ED)}
+.ph span{padding:8px 12px;background:rgba(255,255,255,.75);border-radius:6px;line-height:1.35}
+.r16x9{aspect-ratio:16/9}.r4x3{aspect-ratio:4/3}.r1x1{aspect-ratio:1/1}
 
-  .content h2 {
-    font-size: clamp(22px, 4vw, 29px);
-    color: var(--black);
-    margin: 44px 0 18px;
-    line-height: 1.3;
-    font-weight: 600;
-  }
+/* Studien-/Fakten-Box */
+.studybox{background:var(--aqua);border:1.5px dashed var(--aqua-line);border-radius:8px;padding:14px 16px;margin:20px 0;font-size:18.5px;line-height:1.5}
+.studybox b{display:block;color:var(--navy);font-size:18px;margin-bottom:6px}
+.page .studybox p{margin:8px 0;font-size:18.5px;line-height:1.5}
 
-  .content h3 {
-    font-size: 19px;
-    color: var(--black);
-    margin: 30px 0 12px;
-    font-weight: 600;
-  }
+/* Zitat */
+blockquote{margin:16px 0;padding:12px 16px;border-left:4px solid var(--green);background:var(--soft);font-size:19px;line-height:1.45;font-style:italic;color:#222}
 
-  .bold-pull {
-    font-size: 19px;
-    font-weight: 600;
-    color: var(--black);
-    line-height: 1.55;
-    margin: 26px 0;
-  }
+/* Zeitstrahl */
+.timeline{margin:26px 0;padding:6px 0 2px}
+.timeline>h3{font-size:20px;margin:0 0 14px}
+.crit{margin:22px 0;padding-left:52px;position:relative}
+.crit .n{position:absolute;left:0;top:2px;width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;font-size:18px;display:grid;place-items:center}
+.crit h3{margin:0 0 6px;font-size:21px}
+.crit h3 span{font-weight:600;color:var(--muted);font-size:17px}
+.page .crit p{margin:4px 0 0;font-size:19px}
 
-  .inline-highlight {
-    background: rgba(50,108,83,0.14);
-    padding: 2px 6px;
-    border-radius: 4px;
-  }
+/* Kundenstimmen */
+.quotes{margin:18px 0;padding:0;list-style:none}
+.quotes li{margin:10px 0;padding:10px 12px;border-left:4px solid var(--red);background:var(--soft);font-size:18px;line-height:1.45}
+.quotes li small{display:block;color:var(--muted);font-size:14px;margin-top:6px;text-transform:uppercase;letter-spacing:.3px}
+.stars{color:#F2B01E;letter-spacing:2px;font-size:14px;display:block;margin-bottom:2px}
 
-  hr.section-divider {
-    border: none;
-    border-top: 1px solid var(--box-border);
-    margin: 40px 0;
-  }
+/* Angebots-Box */
+.cta{margin:26px 0;padding:16px 16px 10px;border:2px solid var(--green-dark);border-radius:10px;background:#fff}
+.cta-head{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.cta-head .ph{width:84px;flex:none;border:1px solid var(--line);border-radius:8px;font-size:10px}
+.cta-head .ph span{padding:4px}
+.cta-head b{display:block;color:var(--navy);font-size:18px;line-height:1.25}
+.price{font-size:15px;color:var(--muted);margin-top:4px}
+.price s{margin-left:6px}
+.price em{display:block;font-style:normal;font-size:14px}
+.price strong{color:var(--green-dark);font-size:22px;letter-spacing:-.4px}
+.method{list-style:none;padding:0;margin:0 0 6px}
+.method li{padding:7px 0 7px 30px;position:relative;font-size:18px;line-height:1.45}
+.method li::before{content:"✓";position:absolute;left:4px;color:var(--green-dark);font-weight:800}
+.cta-title{font-weight:800;color:var(--navy);font-size:19px;line-height:1.3;margin-bottom:8px}
+.liste{margin:16px 0;padding-left:28px}
+.liste li{margin:8px 0;padding-left:4px;line-height:1.45}
+.liste li::marker{color:var(--green-dark);font-weight:700}
+.btn{display:grid;place-items:center;text-align:center;text-decoration:none;font-weight:800;font-size:18px;padding:16px 14px;min-height:54px;border-radius:6px;margin:14px 0 6px;letter-spacing:-.2px}
+.btn.primary{background:var(--green-dark);color:#fff}
+.btn.primary:hover{background:var(--green-hover)}
+.page .btn-note{text-align:center;font-size:14px;line-height:1.4;color:var(--muted);margin:4px 0 2px}
 
-  /* ─── QUOTE / FORUM CARD ─── */
-  .quote-card {
-    background: var(--white);
-    border: 1px solid var(--box-border);
-    border-radius: 10px;
-    padding: 22px 24px;
-    margin: 26px 0;
-  }
-  .quote-card .quote-author {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--green-cta);
-    margin-bottom: 8px;
-  }
-  .quote-card blockquote {
-    font-style: italic;
-    color: var(--muted);
-    font-size: 16px;
-    line-height: 1.65;
-  }
-  .quote-card .reactions {
-    font-size: 12px;
-    color: var(--gray-text);
-    margin-top: 10px;
-  }
-  .forum-post-img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 12px;
-    border: 1px solid var(--box-border);
-    margin: 26px 0;
-  }
-  .lead-img {
-    display: block;
-    width: 100%;
-    height: auto;
-    margin: 0 0 24px;
-  }
-  .product-img {
-    display: block;
-    width: 100%;
-    height: auto;
-    margin: 4px 0 24px;
-  }
+.ps{border-top:1px solid var(--line);padding-top:16px;margin-top:26px;color:#333}
+.sources{font-size:14.5px;color:var(--muted);line-height:1.5;padding-left:20px}
+.sources li{margin:4px 0}
 
-  /* ─── EXPERT QUOTE (pull-quote style) ─── */
-  .expert-quote {
-    border-left: 3px solid var(--green-cta);
-    padding: 4px 0 4px 22px;
-    margin: 32px 0;
-  }
-  .expert-quote .expert-name {
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--green-cta);
-    margin-bottom: 8px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-  .expert-quote blockquote {
-    font-style: italic;
-    color: var(--black);
-    font-size: 17px;
-    line-height: 1.6;
-  }
+/* Fußnoten */
+.fn{font-size:.68em;line-height:0;vertical-align:super}
+.page .fn a{color:var(--muted);text-decoration:none;font-weight:600;padding:0 2px}
+.sources li{scroll-margin-top:20px}
+.sources li:target{background:var(--mark)}
 
-  /* ─── CHECKLIST (avatar card, editorial) ─── */
-  .checklist-card {
-    background: var(--white);
-    border: 1px solid var(--box-border);
-    border-radius: 0;
-    padding: 2px 20px;
-    margin: 16px 0 24px;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.045);
-  }
-  .cl-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 9px 0;
-    border-bottom: 1px solid var(--box-border);
-  }
-  .cl-item:last-child { border-bottom: none; }
-  .cl-avatar {
-    width: 20px;
-    height: 34px;
-    flex-shrink: 0;
-    background: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-  }
-  .cl-avatar { font-size: 15px; font-weight: 600; color: var(--green-cta); }
-  .cl-text {
-    font-size: 15px;
-    color: var(--muted);
-    line-height: 1.45;
-    padding-top: 5px;
-  }
-  .cl-text strong { color: var(--black); }
-  .checklist-intro {
-    font-weight: 600;
-    color: var(--black);
-    margin: 30px 0 6px;
-    font-size: 18px;
-  }
-  .checklist-note {
-    font-size: 14.5px;
-    color: var(--gray-text);
-    font-style: italic;
-    margin-top: 10px;
-  }
+/* Kurz gefragt */
+.faq{margin:14px 0 0}
+.faq dt{font-weight:700;color:var(--navy);margin-top:18px;font-size:19px;line-height:1.4}
+.faq dd{margin:4px 0 0;font-size:19px;line-height:1.55}
+@media (min-width:700px){.faq dt,.faq dd{font-size:18.5px}}
 
-  /* ─── TWO-COLUMN COMPARISON CARDS ─── */
-  .compare-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin: 24px 0;
-  }
-  .compare-card {
-    background: var(--white);
-    border: 1px solid var(--box-border);
-    border-radius: 10px;
-    padding: 18px;
-  }
-  .compare-card .compare-title {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--black);
-    margin-bottom: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-  }
-  .compare-card ul { list-style: none; }
-  .compare-card li {
-    font-size: 14.5px;
-    color: var(--muted);
-    margin-bottom: 8px;
-    line-height: 1.5;
-    display: flex;
-    gap: 8px;
-  }
-  @media (max-width: 560px) {
-    .compare-grid { grid-template-columns: 1fr; }
-  }
+.site-footer{background:#fff;border-top:1px solid var(--line);color:#4A4A4A;text-align:center;padding:26px 16px 110px;font-size:12.5px;line-height:1.6}
+.site-footer p{margin:0 auto;max-width:800px}
+.site-footer p+p{margin-top:10px}
+.site-footer .disclaimer{margin-bottom:18px}
+.site-footer a{color:#4A4A4A;text-decoration:none;white-space:nowrap}
+.site-footer a:hover{text-decoration:underline}
 
-  /* ─── REVEAL BAND (dark teal, matches top-bar tone) ─── */
-  .reveal-band {
-    background: var(--teal-dark);
-    color: #fff;
-    margin: 40px -20px;
-    padding: 36px 20px;
-    text-align: center;
-  }
-  .reveal-band .reveal-label {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    opacity: 0.7;
-    margin-bottom: 14px;
-  }
-  .reveal-band h2 {
-    color: #fff;
-    font-size: clamp(22px, 4.5vw, 30px);
-    margin: 0;
-    line-height: 1.35;
-    font-weight: 600;
-  }
-  .reveal-band h2 span {
-    color: var(--teal-dark);
-    background: #fff;
-    padding: 2px 10px;
-    border-radius: 6px;
-  }
+/* ---------- Sticky-CTA ---------- */
+/* Mobil: Leiste unten  |  Desktop: Pille rechts unten */
+.sticky{display:none}
+.bottombar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));gap:12px;align-items:center;box-shadow:0 -6px 18px rgba(0,0,0,.08)}
+.bottombar .note{flex:none;text-align:center;line-height:1}
+.bottombar .note b{display:block;font-size:20px;color:var(--green-dark);letter-spacing:-.5px}
+.bottombar .note span{font-size:9.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.bottombar a{flex:1;background:var(--green-dark);color:#fff;text-decoration:none;font-weight:800;font-size:15.5px;text-align:center;padding:13px 10px;border-radius:8px;min-height:48px;display:grid;place-items:center}
+.sticky,.bottombar{opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}
+body.cta-on .sticky,body.cta-on .bottombar{opacity:1;transform:none;pointer-events:auto}
 
-  /* ─── BAUSTEIN-SEKTION (Kreatin + B-Vitamine + D3) ─── */
-  .pill {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--green-cta);
-    border: 1px solid var(--green-cta);
-    border-radius: 999px;
-    padding: 6px 14px;
-    margin: 36px 0 4px;
-  }
-  .content h2.stack-h2 { margin-top: 14px; }
-  .content h2.stack-h2 em { color: var(--green-cta); font-style: italic; }
-
-  .equation {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 10px 14px;
-    padding: 20px 8px;
-    margin: 26px 0;
-    border-top: 1px solid var(--box-border);
-    border-bottom: 1px solid var(--box-border);
-    font-size: 15px;
-  }
-  .equation .eq-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-weight: 600;
-    color: var(--black);
-  }
-  .equation .eq-dot {
-    width: 22px; height: 22px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #fff8 0, transparent 40%), var(--dot);
-    box-shadow: 0 0 10px var(--dot);
-  }
-  .equation .eq-op { color: var(--gray-text); font-weight: 400; }
-  .equation .eq-result { font-size: 17px; font-weight: 500; color: var(--black); }
-  .equation .eq-result em { color: var(--green-cta); }
-
-  .stack-dark {
-    background: linear-gradient(180deg, #14353F 0%, #0D262E 100%);
-    color: #fff;
-    margin: 40px -20px;
-    padding: 36px 20px 40px;
-  }
-  .stack-dark .pill {
-    color: #BFE3D0;
-    border-color: rgba(255,255,255,0.35);
-    margin-top: 0;
-  }
-  .content .stack-dark h2 {
-    color: #fff;
-    margin: 14px 0 18px;
-  }
-  .content .stack-dark h2 em { color: #9ED8B8; font-style: italic; }
-  .content .stack-dark p { color: rgba(255,255,255,0.82); }
-  .content .stack-dark p strong { color: #fff; }
-
-  /* ─── GENDER GAP STAT ─── */
-  .stat-card {
-    background: var(--white);
-    border: 1px solid var(--box-border);
-    border-radius: 10px;
-    padding: 22px 24px;
-    margin: 26px 0;
-  }
-  .stat-card .stat {
-    font-size: 40px;
-    font-weight: 700;
-    color: var(--warning-red);
-    line-height: 1;
-    margin-bottom: 8px;
-  }
-  .stat-card p { color: var(--muted); font-size: 14.5px; margin: 0; }
-
-  /* ─── OBJECTION (flat, editorial) ─── */
-  .objection {
-    margin: 32px 0;
-  }
-  .objection .obj-q {
-    font-size: 18px;
-    font-weight: 600;
-    color: var(--black);
-    margin-bottom: 10px;
-  }
-  .objection .obj-a {
-    font-size: 15.5px;
-    color: var(--muted);
-    line-height: 1.65;
-  }
-
-  /* ─── TIMELINE ─── */
-  .timeline-item {
-    display: flex;
-    gap: 0;
-    margin-bottom: 12px;
-    border-radius: 10px;
-    overflow: hidden;
-  }
-  .timeline-week {
-    background: var(--green-cta);
-    color: white;
-    font-size: 13px;
-    font-weight: 600;
-    padding: 16px;
-    min-width: 96px;
-    text-align: center;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .timeline-content {
-    background: var(--white);
-    border: 1px solid var(--box-border);
-    border-left: none;
-    padding: 16px 18px;
-    flex: 1;
-    font-size: 14.5px;
-    color: var(--muted);
-    line-height: 1.55;
-  }
-  .timeline-content strong {
-    color: var(--black);
-    display: block;
-    margin-bottom: 4px;
-    font-size: 15px;
-  }
-
-  /* ─── TESTIMONIALS ─── */
-  .testimonial {
-    background: var(--white);
-    border: 1px solid var(--box-border);
-    border-radius: 10px;
-    padding: 20px 22px;
-    margin-bottom: 14px;
-  }
-  .testimonial .stars {
-    color: var(--green-cta);
-    font-size: 13px;
-    margin-bottom: 8px;
-    letter-spacing: 1px;
-  }
-  .testimonial-text {
-    font-style: italic;
-    color: var(--muted);
-    font-size: 15.5px;
-    line-height: 1.6;
-    margin-bottom: 10px;
-  }
-  .testimonial-author {
-    font-size: 12.5px;
-    color: var(--gray-text);
-    font-weight: 600;
-  }
-  .testimonial-author span { color: var(--green-cta); }
-
-  /* ─── PRODUCT SECTION ─── */
-  .product-section {
-    margin: 40px 0;
-  }
-  .product-section h2 { margin-top: 0; }
-
-  .promo-inline {
-    background: var(--white);
-    border: 1px dashed var(--box-border);
-    border-radius: 10px;
-    padding: 14px 18px;
-    margin: 20px 0;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 14px;
-  }
-  .promo-inline .code {
-    font-weight: 700;
-    color: var(--green-cta);
-    letter-spacing: 1px;
-  }
-
-  /* ─── CTA BUTTON (matches reference site exactly) ─── */
-  .cta-wrap { text-align: center; margin: 30px 0; }
-  .cta-button {
-    display: block;
-    width: 100%;
-    background: var(--green-cta);
-    color: #fff !important;
-    font-family: 'Poppins', sans-serif;
-    font-size: 20px;
-    font-weight: 600;
-    padding: 18px 30px;
-    border-radius: 10px;
-    text-decoration: none;
-    text-align: center;
-    line-height: 1.3;
-    transition: background 0.15s ease;
-  }
-  .cta-button:hover { background: var(--green-cta-hover); }
-  .cta-button .cta-sub {
-    display: block;
-    font-size: 12.5px;
-    font-weight: 400;
-    opacity: 0.85;
-    margin-top: 3px;
-  }
-  .cta-meta {
-    font-size: 13px;
-    color: var(--gray-text);
-    margin-top: 14px;
-    line-height: 1.6;
-  }
-
-  /* ─── GUARANTEE ─── */
-  .guarantee-row {
-    display: flex;
-    gap: 22px;
-    justify-content: center;
-    flex-wrap: wrap;
-    margin: 26px 0;
-    font-size: 14px;
-    color: var(--muted);
-  }
-  .guarantee-row span { white-space: nowrap; }
-
-  /* ─── URGENCY (text-only, editorial "Bitte beachte" style) ─── */
-  .note-block {
-    margin: 24px 0;
-  }
-  .note-block .note-label {
-    font-weight: 700;
-    font-style: italic;
-    color: var(--black);
-    margin-bottom: 4px;
-    font-size: 15.5px;
-  }
-  .note-block .note-text {
-    color: var(--muted);
-    font-size: 15.5px;
-    line-height: 1.6;
-  }
-
-  /* ─── PUBLISHER BOX ─── */
-  .publisher-box {
-    background: #FFFFFF;
-    border: 1px solid var(--box-border);
-    border-radius: 12px;
-    padding: 26px 28px;
-    margin: 28px 0;
-  }
-  .publisher-box .publisher-brand {
-    margin-bottom: 18px;
-  }
-  .publisher-box .publisher-logo-img {
-    height: 44px;
-    width: auto;
-    display: block;
-  }
-  .publisher-box h4 {
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--black);
-    margin-bottom: 12px;
-    line-height: 1.4;
-  }
-  .publisher-box p {
-    font-size: 14.5px;
-    color: var(--muted);
-    line-height: 1.6;
-    margin-bottom: 0;
-  }
-
-  /* ─── FAQ ─── */
-  .faq-heading { text-align: center; margin-bottom: 30px; }
-  .faq-heading .kicker {
-    font-size: 12px;
-    color: var(--green-cta);
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    margin-bottom: 8px;
-  }
-  .faq-item { border-top: 1px solid var(--box-border); }
-  .faq-item:last-child { border-bottom: 1px solid var(--box-border); }
-  .faq-item button {
-    width: 100%;
-    text-align: left;
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 18px 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    font-family: 'Poppins', sans-serif;
-  }
-  .faq-item button span.q {
-    font-size: 16px;
-    color: var(--black);
-    font-weight: 600;
-    line-height: 1.4;
-  }
-  .faq-icon {
-    flex-shrink: 0;
-    width: 24px; height: 24px;
-    border-radius: 50%;
-    border: 1.5px solid var(--green-cta);
-    color: var(--green-cta);
-    font-size: 16px;
-    line-height: 21px;
-    text-align: center;
-    transition: transform 0.2s ease;
-  }
-  .faq-body { display: none; padding-bottom: 18px; }
-  .faq-body p { font-size: 15px; color: var(--muted); line-height: 1.65; margin: 0; }
-
-  /* ─── FOOTER ─── */
-  .article-footer {
-    border-top: 1px solid var(--box-border);
-    padding-top: 20px;
-    margin-top: 36px;
-    font-size: 12px;
-    color: var(--gray-text);
-    line-height: 1.6;
-  }
-
-  /* ─── SITE FOOTER BAR ─── */
-  .site-footer {
-    background: #fff;
-    border-top: 1px solid #E2DED5;
-    color: #4A4A4A;
-    text-align: center;
-    padding: 26px 16px 28px;
-    font-size: 12.5px;
-    line-height: 1.6;
-  }
-  .site-footer p { margin: 0; }
-  .site-footer p + p { margin-top: 10px; }
-  .site-footer a { color: #4A4A4A; text-decoration: none; white-space: nowrap; }
-  .site-footer a:hover { text-decoration: underline; }
-
-  @media (max-width: 480px) {
-    .top-bar .sub { display: none; }
-  }
-
-  /* ─── KRAFT-ADVERTORIAL: ZUSÄTZLICHE BAUSTEINE ─── */
-  .lead-in { font-size: 19px; font-weight: 600; color: var(--black); margin: 4px 0 12px; }
-  .content p.lead-in { color: var(--black); font-size: 19px; }
-  .expert-quote blockquote + blockquote { margin-top: 12px; }
-
-  .steps { margin: 24px 0; }
-  .step { display: flex; gap: 14px; margin-bottom: 18px; }
-  .step-num {
-    flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%;
-    background: var(--green-cta); color: #fff; font-size: 14px; font-weight: 600;
-    display: flex; align-items: center; justify-content: center; margin-top: 2px;
-  }
-  .step-text { font-size: 15.5px; color: var(--muted); line-height: 1.6; }
-  .step-text strong { color: var(--black); display: block; }
-
-  .chart-card {
-    background: var(--white); border: 1px solid var(--box-border); border-radius: 10px;
-    padding: 22px 24px 18px; margin: 24px 0;
-  }
-  .chart-title { font-size: 15px; font-weight: 600; color: var(--black); margin-bottom: 18px; line-height: 1.4; }
-  .chart-bars { display: flex; align-items: flex-end; gap: 12px; height: 150px; border-bottom: 1px solid var(--box-border); }
-  .chart-bar { flex: 1; background: linear-gradient(180deg, #4C8A6E 0%, var(--green-cta) 100%); border-radius: 6px 6px 0 0; }
-  .chart-labels { display: flex; gap: 12px; margin-top: 8px; }
-  .chart-labels span { flex: 1; text-align: center; font-size: 12.5px; color: var(--gray-text); }
-  .chart-note { font-size: 12px; color: var(--gray-text); margin-top: 12px; line-height: 1.5; }
-
-  .compare-card.dark { background: var(--teal-dark); border-color: var(--teal-dark); }
-  .compare-card.dark .compare-title { color: #BFE3D0; }
-  .compare-card.dark li { color: rgba(255,255,255,0.9); }
-
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 24px; }
-  .chip {
-    font-size: 14px; color: var(--muted); background: var(--white);
-    border: 1px solid var(--box-border); border-radius: 999px; padding: 6px 14px;
-  }
-  .chip::before { content: "✓ "; color: var(--green-cta); }
-
-  .exercise-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 22px 0 14px; }
-  .exercise-card {
-    background: var(--white); border: 1px solid var(--box-border); border-radius: 10px;
-    padding: 18px 14px; text-align: center;
-  }
-  .exercise-card .ex-icon { font-size: 26px; line-height: 1; margin-bottom: 10px; }
-  .exercise-card strong { display: block; font-size: 15px; color: var(--black); margin-bottom: 4px; }
-  .exercise-card span { font-size: 13px; color: var(--gray-text); line-height: 1.45; display: block; }
-  .exercise-meta { text-align: center; font-size: 15px; color: var(--black); font-weight: 600; margin-bottom: 26px; }
-  .content p.exercise-meta { color: var(--black); font-size: 15px; }
-  @media (max-width: 560px) { .exercise-grid { grid-template-columns: 1fr; } }
-
-  .myth-card { border: 1px solid var(--box-border); border-radius: 10px; overflow: hidden; margin: 22px 0; }
-  .myth-card .myth {
-    background: var(--white); padding: 14px 20px; font-size: 15.5px; font-weight: 600;
-    color: var(--warning-red); text-decoration: line-through;
-  }
-  .myth-card .fact { padding: 18px 20px; font-size: 15.5px; color: var(--muted); line-height: 1.65; }
-  .myth-card .fact strong { color: var(--black); }
-
-  .check-list { list-style: none; margin: 18px 0 26px; border-top: 1px solid var(--box-border); }
-  .check-list li {
-    padding: 12px 0 12px 28px; border-bottom: 1px solid var(--box-border); position: relative;
-    font-size: 15.5px; color: var(--muted); line-height: 1.55;
-  }
-  .check-list li::before { content: "✓"; position: absolute; left: 4px; top: 12px; color: var(--green-cta); font-weight: 700; }
-  .check-list li strong { color: var(--black); }
-  .check-list.plain { border-top: none; }
-  .check-list.plain li { border-bottom: none; padding: 5px 0 5px 28px; font-size: 15px; }
-  .check-list.plain li::before { top: 5px; }
-
-  .product-card {
-    border: 1px solid var(--box-border); border-radius: 12px; padding: 26px 24px 22px; margin: 40px 0;
-  }
-  .product-card .pill { margin-top: 0; }
-  .product-card h2 { margin-top: 14px !important; }
-  .nutri-table { width: 100%; border-collapse: collapse; margin: 8px 0 8px; font-size: 14.5px; }
-  .nutri-table th {
-    text-align: right; font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
-    color: var(--gray-text); padding: 8px 0; border-bottom: 1px solid var(--box-border);
-  }
-  .nutri-table th:first-child, .nutri-table td:first-child { text-align: left; }
-  .nutri-table td { padding: 10px 0; border-bottom: 1px solid var(--box-border); text-align: right; color: var(--muted); }
-  .nutri-table td:first-child { font-weight: 600; color: var(--black); }
-  .nutri-table td + td { padding-left: 10px; white-space: nowrap; }
-  .table-note { font-size: 12px; color: var(--gray-text); margin-bottom: 22px; }
-  .content p.table-note { font-size: 12px; color: var(--gray-text); }
-  .claims-title { font-weight: 600; color: var(--black); font-size: 16px; margin-bottom: 4px; }
-  .content p.claims-title { color: var(--black); font-size: 16px; margin-bottom: 4px; }
-  .cta-note { font-size: 12.5px; color: var(--gray-text); text-align: center; margin-top: 10px; }
-  .content p.cta-note { font-size: 12.5px; color: var(--gray-text); margin: 10px 0 0; }
-
-  .offer-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 24px 0; }
-  .offer-stat {
-    border: 1px solid rgba(255,255,255,0.25); border-radius: 10px; padding: 14px 8px; text-align: center;
-  }
-  .offer-stat strong { display: block; font-size: 22px; color: #fff; line-height: 1.2; }
-  .offer-stat span { display: block; font-size: 12.5px; color: rgba(255,255,255,0.75); margin-top: 4px; line-height: 1.35; }
-  .cta-button.light { background: #fff; color: var(--teal-dark) !important; }
-  .cta-button.light:hover { background: #EAF2ED; }
-  .content .stack-dark p.cta-note { color: rgba(255,255,255,0.7); text-align: left; }
-
-  .info-card {
-    background: var(--white); border: 1px solid var(--box-border); border-radius: 10px;
-    padding: 20px 22px; margin: 24px 0;
-  }
-  .info-card h3 { margin: 0 0 8px !important; font-size: 17px !important; }
-  .content .info-card p { margin: 0; font-size: 15px; }
-
-  .summary-box {
-    background: rgba(50,108,83,0.08); border-radius: 12px; padding: 24px 24px 10px; margin: 32px 0;
-  }
-  .summary-box h3 { margin: 0 0 12px !important; }
-  .summary-box ul { list-style: none; }
-  .summary-box li {
-    position: relative; padding-left: 24px; margin-bottom: 14px; font-size: 15.5px; color: var(--muted); line-height: 1.55;
-  }
-  .summary-box li::before { content: "→"; position: absolute; left: 0; color: var(--green-cta); font-weight: 600; }
-
-  .footnotes p { margin-bottom: 8px; }
-  sup { font-size: 0.7em; line-height: 0; }
-
-  /* ─── V4: ZUSÄTZLICHE BAUSTEINE ─── */
-  .hero-kicker { font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: #4A4A4A; margin-bottom: 14px; }
-  .hero-kicker strong { font-weight: 600; color: #000; }
-  .todo { background: #FFF1A8; color: #000; padding: 0 4px; border-radius: 3px; font-style: normal; }
-  .content p.todo-note { background: #FFF8D1; border: 1px dashed #D9B600; color: #5A4A00; font-size: 13.5px; padding: 10px 14px; border-radius: 8px; }
-  .story-link { display: inline-block; font-weight: 600; color: var(--green-cta); text-decoration: underline; text-underline-offset: 3px; margin: 4px 0 24px; }
-  .trust-bar {
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; text-align: center;
-    border-top: 1px solid var(--box-border); border-bottom: 1px solid var(--box-border);
-    padding: 14px 8px; margin: 8px 0 32px; font-size: 14px; font-weight: 600; color: var(--black);
-  }
-  .trust-bar span::before { content: "✓ "; color: var(--green-cta); }
-  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 22px 0 26px; }
-  .tiles.three { grid-template-columns: repeat(3, 1fr); }
-  .tile { background: var(--white); border: 1px solid var(--box-border); border-radius: 10px; padding: 18px 16px; }
-  .tile .t-icon { font-size: 22px; line-height: 1; }
-  .tile:has(.t-icon) { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center; }
-  .tile:has(.t-icon) strong { margin-bottom: 0; }
-  .tile:has(.t-icon) p { grid-column: 1 / -1; margin-top: 8px; }
-  .tile strong { display: block; color: var(--black); font-size: 15.5px; margin-bottom: 6px; }
-  .tile p, .content .tile p { font-size: 14.5px; color: var(--muted); line-height: 1.55; margin: 0; }
-  @media (max-width: 640px) { .tiles, .tiles.three { grid-template-columns: 1fr; } }
-  .seals { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0 28px; }
-  .seals li {
-    border: 1px solid var(--box-border); border-radius: 10px; padding: 14px 14px 14px 44px; position: relative;
-    font-size: 14.5px; color: var(--black); font-weight: 600; line-height: 1.45; background: var(--white);
-  }
-  .seals li::before {
-    content: "✓"; position: absolute; left: 14px; top: 13px; width: 20px; height: 20px; border-radius: 50%;
-    background: var(--green-cta); color: #fff; font-size: 12px; display: flex; align-items: center; justify-content: center;
-  }
-  @media (max-width: 560px) { .seals { grid-template-columns: 1fr; } }
-  .timeline { position: relative; margin: 22px 0 26px; padding-left: 26px; }
-  .timeline::before { content: ""; position: absolute; left: 11px; top: 6px; bottom: 6px; width: 2px; background: var(--box-border); }
-  .tl-item { position: relative; margin-bottom: 18px; }
-  .tl-item::before {
-    content: ""; position: absolute; left: -24px; top: 6px; width: 14px; height: 14px; border-radius: 50%;
-    background: #fff; border: 3px solid var(--green-cta);
-  }
-  .tl-item strong { display: block; color: var(--black); font-size: 15.5px; }
-  .tl-item span { font-size: 15px; color: var(--muted); line-height: 1.55; }
-  .offer-list { list-style: none; margin: 18px 0 22px; }
-  .offer-list li { position: relative; padding-left: 26px; margin-bottom: 10px; color: rgba(255,255,255,0.88); font-size: 15.5px; line-height: 1.5; }
-  .offer-list li::before { content: "✓"; position: absolute; left: 0; color: #9ED8B8; font-weight: 700; }
-  .offer-list li strong { color: #fff; }
-  .code-box {
-    border: 2px dashed rgba(255,255,255,0.45); border-radius: 10px; padding: 12px 14px; text-align: center;
-    margin: 18px 0; color: #fff; font-size: 15px;
-  }
-  .code-box strong { letter-spacing: 1.5px; font-size: 18px; }
-  .faq-static .faq-q { font-weight: 600; color: var(--black); font-size: 16.5px; margin: 22px 0 6px; }
-  .content .faq-static p { margin-bottom: 0; }
-
-  /* ─── V5: CONVERSION-BAUSTEINE ─── */
-  .mid-cta { margin: 28px 0 8px; }
-  .mid-cta .cta-button { font-size: 18px; }
-  .mid-cta .cta-trust { text-align: center; font-size: 13px; color: var(--gray-text); margin-top: 10px; }
-
-  .price-box { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.22); border-radius: 12px; padding: 18px 18px 16px; margin: 20px 0; }
-  .price-box .pb-label { font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: #BFE3D0; margin-bottom: 6px; }
-  .price-box .pb-row { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-  .price-box .pb-price { font-size: 34px; font-weight: 700; color: #fff; line-height: 1.1; }
-  .price-box .pb-old { font-size: 15px; color: rgba(255,255,255,0.6); text-decoration: line-through; }
-  .price-box .pb-save { font-size: 12.5px; font-weight: 600; background: #9ED8B8; color: var(--teal-dark); border-radius: 999px; padding: 3px 10px; }
-  .price-box .pb-per { font-size: 14.5px; color: rgba(255,255,255,0.85); margin-top: 6px; }
-  .price-box .pb-fine { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 6px; }
-
-  .code-box { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; }
-  .code-box .copy-btn {
-    flex-shrink: 0; font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer;
-    background: #fff; color: var(--teal-dark); border: none; border-radius: 8px; padding: 8px 12px;
-  }
-
-  .guarantee-card { display: flex; gap: 14px; align-items: flex-start; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 18px; margin-top: 22px; }
-  .guarantee-card .g-seal {
-    flex-shrink: 0; width: 58px; height: 58px; border-radius: 50%; border: 2px solid #9ED8B8; color: #fff;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; text-align: center;
-  }
-  .guarantee-card .g-seal strong { font-size: 18px; }
-  .guarantee-card .g-seal span { font-size: 9px; letter-spacing: 0.5px; text-transform: uppercase; }
-  .content .stack-dark .guarantee-card p { font-size: 14.5px; margin: 0; }
-
-  .cta-button .cta-sub { font-size: 12.5px; }
-
-  .review-img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--box-border); margin: 0 0 16px; }
-  .reviews-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-
-  .content p.todo-note strong, .content .stack-dark p.todo-note strong { color: #5A4A00; }
-  .content .stack-dark p.todo-note { color: #5A4A00; }
-
-  /* ─── V5.1: MOBIL-FEINSCHLIFF ─── */
-  html { -webkit-text-size-adjust: 100%; }
-  h1, h2, h3 { text-wrap: balance; }
-  .content p { text-wrap: pretty; }
-  .nw { white-space: nowrap; }
-  .cta-button { text-wrap: balance; -webkit-tap-highlight-color: transparent; }
-  .cta-button .cta-main { display: block; }
-  .code-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .code-text .code-label { font-size: 12px; letter-spacing: 0.8px; text-transform: uppercase; opacity: 0.8; }
-  .code-text strong { font-size: 20px; letter-spacing: 2px; line-height: 1.2; }
-  .code-text .code-hint { font-size: 13px; opacity: 0.8; }
-  .offer-stat strong { white-space: nowrap; }
-  @media (max-width: 480px) {
-    .cta-button, .mid-cta .cta-button { font-size: 18px; padding: 15px 16px; border-radius: 10px; }
-    .cta-button .cta-sub { font-size: 12px; margin-top: 4px; }
-    .offer-stats { gap: 8px; margin: 18px 0; }
-    .offer-stat { padding: 12px 6px; }
-    .offer-stat strong { font-size: 17px; }
-    .offer-stat span { font-size: 12px; }
-    .price-box { padding: 16px 16px 14px; }
-    .price-box .pb-price { font-size: 32px; }
-    .code-box { padding: 12px 12px 12px 14px; }
-    .code-box .copy-btn { padding: 10px 12px; font-size: 13px; }
-    .guarantee-card .g-seal { width: 52px; height: 52px; }
-    .stack { display: block; }
-    .sep { display: none; }
-  }
-  @media (max-width: 360px) {
-    .cta-button, .mid-cta .cta-button { font-size: 17px; }
-  }
-  .chart-img { display:block; width:100%; height:auto; margin:24px 0; border-radius:10px; border:1px solid #E2DED5; }
+/* =========================================================
+   Desktop / Tablet (ab 700px)
+   ========================================================= */
+@media (min-width:700px){
+  body{font-size:19px;line-height:1.5}
+  .logo small{display:block}
+  .page{margin:20px auto 40px;padding:28px 40px 48px}
+  h1{font-size:34px;line-height:1.15;margin:12px 0 14px}
+  h2{font-size:26px;margin:34px 0 10px}
+  h3{font-size:22px}
+  .page p{font-size:18.5px;line-height:1.6}
+  .page .lead{font-size:21px}
+  .kicker{font-size:13px;gap:8px 14px}
+  .author{flex-wrap:nowrap;gap:12px}
+  .avatar{width:46px;height:46px;font-size:15px}
+  figure{margin:22px 0}
+  figure img,.ph{border-radius:6px;border:1px solid var(--line)}
+  figcaption{padding:0;font-size:13px;text-transform:uppercase;letter-spacing:.4px}
+  .studybox,.page .studybox p{font-size:17.5px}
+  blockquote{font-size:18px}
+  .crit{padding-left:64px}
+  .crit .n{width:48px;height:48px;font-size:22px}
+  .page .crit p{font-size:17.5px}
+  .quotes li{font-size:17px;padding:12px 16px}
+  .quotes li small{font-size:13px}
+  .method li{font-size:17px}
+  .btn{font-size:17px;padding:14px 18px;min-height:0}
+  .sources{font-size:13.5px}
+  .site-footer{padding-bottom:40px}
+  .bottombar{display:none}
+  .sticky{display:block;position:fixed;right:14px;bottom:14px;z-index:50;background:var(--green-dark);color:#fff;text-decoration:none;font-weight:800;font-size:14px;padding:12px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+  .sticky:hover{background:var(--green-hover)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sticky,.bottombar{transition:none}}
 </style>
-  <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "zti12vmpn3");
-</script>
 </head>
 <body>
 
-<!-- TOP BAR -->
-<div class="top-bar">
-  <div class="top-bar-inner">
-    <div class="wordmark" role="img" aria-label="Frauengesundheit Heute">
-      <span class="wm-f" aria-hidden="true">F</span>
-      <span class="wm-text" aria-hidden="true">Frauengesundheit<br>Heute</span>
-    </div>
+<!-- Sticky-CTA: erscheint, sobald die erste Angebots-Box sichtbar war -->
+<a class="sticky" href="https://angebot.souvea.de/">Zum Weihnachtsangebot →</a>
+<div class="bottombar" aria-label="Angebot">
+  <div class="note"><b>90 Tage</b><span>Garantie</span></div>
+  <a href="https://angebot.souvea.de/">Zum Weihnachtsangebot →</a>
+</div>
+
+<div class="topbar">
+  <div class="in">
+    <span class="logo" aria-label="Frauengesundheit Heute"><span class="fh-f">F</span><span class="fh-name">Frauengesundheit<br>Heute</span></span>
+    <span class="tag">Anzeige</span>
   </div>
 </div>
 
-<!-- HERO -->
-<div class="hero">
+<main class="page">
 
+  <div class="kicker"><b>Erfahrungsbericht</b><span>Dezember 2026</span></div>
 
-  <h1>Es fängt nicht mit 70 an. Es fängt mit einem Marmeladenglas an.</h1>
+  <p class="lead" style="margin:14px 0 0">Seit wann ist das so schwer?</p>
+  <h1>„Machst du mal?“ Das Marmeladenglas ging nicht auf, und plötzlich hörte ich meine Mutter.</h1>
 
-  <p class="subheadline">Warum Muskelkraft ab 40 leise verschwindet, warum Frauen davon so selten erfahren und was eine Stuttgarterin dagegen getan hat.</p>
-
-  <div class="byline">Ein Bericht von Katharina Lindner &nbsp;·&nbsp; Anzeige &nbsp;·&nbsp; 26.11.2026, 18:08 Uhr</div>
-</div>
-
-<!-- MAIN CONTENT -->
-<div class="content">
-  <img src="assets/marmeladenglas-oeffnen.jpg" alt="Eine Frau in einer beigen Strickjacke versucht, den Deckel eines Marmeladenglases aufzudrehen" class="lead-img" width="1200" height="896">
-
-  <p>Sonntagmorgen. Du drehst am Deckel. Nichts. Du drehst noch einmal, fester. Nichts.</p>
-
-  <p>Also reichst du das Glas weiter. <em>„Machst du mal?“</em> Niemand am Tisch denkt sich etwas dabei. Aber du schon. Denn es ist nicht das erste Mal.</p>
-
-  <p>Wenn du ehrlich bist, kennst du auch diese Momente:</p>
-
-  <div class="checklist-card">
-    <div class="cl-item"><div class="cl-avatar">✓</div><div class="cl-text">Die <strong>Einkaufstaschen</strong> trägst du heute in zwei Gängen statt in einem.</div></div>
-    <div class="cl-item"><div class="cl-avatar">✓</div><div class="cl-text">Nach der <strong>Treppe</strong> in den zweiten Stock atmest du kurz durch.</div></div>
-    <div class="cl-item"><div class="cl-avatar">✓</div><div class="cl-text">Den <strong>Wasserkasten</strong> trägt jetzt lieber jemand anderes.</div></div>
-    <div class="cl-item"><div class="cl-avatar">✓</div><div class="cl-text">Aus dem <strong>tiefen Sofa</strong> stehst du nicht mehr so leicht auf wie früher.</div></div>
+  <div class="author">
+    <img class="avatar" src="images/susanne.jpg" alt="Susanne M." width="52" height="52">
+    <div class="who"><b>Susanne M., 59, Lehrerin aus Hannover</b><span>aufgeschrieben von der Redaktion</span></div>
   </div>
 
-  <p>Und manchmal vermisst du die Frau, die du vor zehn Jahren warst.</p>
+  <figure>
+    <img src="images/bild1-marmeladenglas.jpg" alt="Marmeladenglas, Geschirrtuch, Löffel und ein Butterbrot auf dem Küchentisch" width="1344" height="1008">
+  </figure>
 
-  <p>Wenn du es ansprichst, bei der Ärztin oder im Freundeskreis, hörst du meistens denselben Satz: <strong style="color:var(--black)">„Das ist eben das Alter.“</strong> Aber du bildest dir das nicht ein und du bist nicht die Einzige. Es gibt einen Grund. Und über den spricht mit Frauen kaum jemand.</p>
+  <p>Das Glas ging nicht auf.</p>
+  <p>Ein Dienstagmorgen im September, kurz nach sieben. Ich stand in der Küche und wollte mir ein Brot mit Himbeermarmelade machen. Ein ganz normales Glas. Ein ganz normaler Deckel.</p>
+  <p>Ich habe es mit beiden Händen versucht. Dann mit dem Geschirrtuch. Dann mit dem Löffelstiel als Hebel, so wie man es macht, wenn man schon weiß, dass man verloren hat.</p>
+  <p>Mein Mann Jürgen kam herein, sah mich und sagte nichts. Er nahm mir das Glas aus der Hand und drehte. Plopp. Er stellte es auf den Tisch und ging wieder. Er ist ein taktvoller Mensch.</p>
+  <p>Ich blieb stehen. Und ich hörte meine Mutter.</p>
+  <p>„Machst du mal, Kind?“</p>
+  <p>Sechs Jahre lang habe ich sie gepflegt, neben der Schule, bis zu ihrem Tod. Und sechs Jahre lang hat sie mir Gläser hingehalten. Gurkengläser. Marmeladengläser. Nie mit den Worten „Ich schaffe das nicht“. Immer nur: „Machst du mal?“ Beiläufig. Damit es nicht nach einer Bitte klingt.</p>
+  <p>Ich habe jedes dieser Gläser aufgemacht. Und jedes Mal habe ich mir gesagt: Mir passiert das nicht. Nicht so früh. Nicht so leise.</p>
+  <p>Jetzt stand ich in meiner Küche, 59 Jahre alt, und hatte gerade selbst „Machst du mal?“ gesagt. Mit den Augen.</p>
+  <p>Ich bin seit 31 Jahren Lehrerin, in zwei Jahren gehe ich in Pension. Ich habe Klassenfahrten mit 28 Kindern organisiert, drei Umzüge gestemmt und einen Menschen gepflegt.</p>
+  <p>Und ich fragte mich nur eins: Seit wann ist das so anstrengend?</p>
 
-  <h2>Zwei Marmeladengläser, zwei Generationen</h2>
+  <h2>Die Liste</h2>
+  <p>Am Abend habe ich eine Liste geschrieben. Mit dem Rotstift, mit dem ich seit 31 Jahren Diktate korrigiere, auf die Rückseite eines Arbeitsblatts. Überschrift: „Was ich nicht mehr selbst mache.“</p>
+  <ol class="liste">
+    <li>Gläser aufmachen</li>
+    <li>Die Heftkiste vom Auto ins Klassenzimmer tragen</li>
+    <li>Einkaufstüten (zwei Gänge statt einem)</li>
+    <li>Die Wasserkiste</li>
+    <li>Treppen ohne Geländer</li>
+    <li>Mit meiner Enkelin Lotta auf dem Boden spielen</li>
+  </ol>
+  <p>Sechs Punkte, in zwei Minuten. Das Erschreckende war, wie leicht sie mir einfielen. Und dass ich bei keinem je gedacht hatte: Das mache ich nicht mehr. Ich hatte immer nur gedacht: Heute nicht.</p>
+  <p>Nummer sechs habe ich zuerst weggelassen. Dann doch hingeschrieben. Lotta ist fünf. Sie hatte auf dem Teppich gelegen und „Oma, komm!“ gerufen. Ich hatte mich hingekniet und dabei schon überlegt, wie ich wieder hochkomme. Den Sessel hatte ich vorsichtshalber näher gerückt.</p>
+  <p>„Oma, warum hältst du dich fest?“</p>
+  <p>Bei uns im Lehrerzimmer gibt es ein ungeschriebenes Gesetz: Wer ein Glas nicht aufbekommt, reicht es weiter. Ohne Worte, ohne Fragen. Ich habe in den letzten zwei Jahren mehr Gläser weitergereicht, als ich zugeben möchte. Und ich war nicht die Einzige. Aber wir haben nie darüber gesprochen. Man spricht nicht darüber. Man gibt das Glas weiter.</p>
+  <p>Natürlich war ich auch bei meiner Hausärztin. Sie war freundlich, die Blutwerte waren in Ordnung. „In Ihrem Alter ist das normal, Frau M. Bleiben Sie in Bewegung.“</p>
+  <p>Ich bin in Bewegung. Ich bin den ganzen Tag in Bewegung. Aber ich habe genickt. Man nickt, wenn eine Ärztin das sagt. Und ich habe es halb geglaubt: Das ist eben das Alter.</p>
 
-  <p>Emma Kolb aus Stuttgart kennt diesen Moment zweimal.</p>
+  <figure>
+    <img src="images/bild2-liste-rotstift.webp" alt="Mit rotem Stift handgeschriebene Liste „Was ich nicht mehr selbst mache“ auf einem Arbeitsblatt, daneben ein Rotstift" width="1436" height="1082" loading="lazy">
+  </figure>
 
-  <p>Das erste Mal ist sie Mitte 40. Bei ihrer Mutter, damals 74, steht ein Marmeladenglas auf dem Tisch, seit Tagen ungeöffnet. „Ich hab’s nicht aufbekommen“, sagt die Mutter und lacht. Ein Jahr später bringt der Nachbar ihre Einkäufe. „Sie war nicht krank“, sagt Emma. „Sie hatte einfach keine Kraft mehr. Und mit der Kraft ging ihre Selbstständigkeit.“</p>
-
-  <p>Das zweite Mal ist Emma 49. Sonntagsfrühstück, sie dreht am Deckel und reicht das Glas ihrem Mann. „In dem Moment habe ich meine Mutter vor mir gesehen. Es fängt nicht mit 70 an. Es fängt viel früher an, als man denkt.“</p>
-
-  <p>Ihre Ärztin findet nichts. Im Küchenschrank stehen bald sieben Dosen mit Präparaten. Die Veränderung kommt durch ihren Sohn. Er geht regelmäßig ins Fitnessstudio. Neben ihren eigenen Dosen steht plötzlich seine: eine schwarze Dose mit Neonschrift, darauf steht „Kreatin“. Sie denkt sofort: „Das ist doch nur etwas für Bodybuilder!“</p>
-
-  <p>Abends liest sie Studien. Und ärgert sich. „Kreatin gehört zu den am besten untersuchten Nahrungsergänzungsmitteln. Aber erforscht wurde es fast nur an jungen Männern. Warum hat mir das niemand gesagt?“</p>
-
-  <p>Am nächsten Tag sucht sie ein Produkt. Sie findet Pulver voller Süßstoffe und Aromen, aber keines, das auch an B-Vitamine oder Vitamin D denkt, die ihr Körper genauso braucht. Nichts davon ist für eine Frau gemacht, die einfach einen Löffel in ihren Morgenkaffee rühren will.</p>
-  <p>Sie bestellt trotzdem, rührt jeden Morgen einen Löffel in den Kaffee und erzählt ihren Freundinnen davon. Die erste Frage ist immer dieselbe: „Welches empfiehlst du denn?“ Eine gute Antwort hat sie nicht. Also schafft sie selbst eine: 2021 gründet sie in Stuttgart Souvea.</p>
-
-
-  <a href="https://angebot.souvea.de/" class="story-link">Hier erfährst du mehr über Souvea →</a>
-
-  <div class="trust-bar">
-    <span>Familienunternehmen aus Stuttgart</span>
-    <span>Kreatin aus Deutschland</span>
-    <span>60 Tage Geld zurück</span>
-  </div>
-
-  <h2 id="mechanismus">Was ab 40 in deinen Muskeln passiert</h2>
-
-  <p>Ab etwa Mitte 30 baut der Körper langsam Muskeln ab, wenn nichts dagegen hält.<sup>3</sup> Ab Mitte 40 sinkt bei Frauen zusätzlich das Östrogen, das hilft, Muskeln und Knochen zu erhalten. In den Wechseljahren geht der Abbau deshalb schneller.<sup>4</sup></p>
-
-  <img class="chart-img" src="assets/muskelmasse-chart.jpg" width="2000" height="1493" alt="Muskelmasse nach Lebensalter bei Frauen: Der Abbau beginnt unbemerkt und geht in den Wechseljahren schneller. Schematische Darstellung zur Veranschaulichung, keine Messwerte." loading="lazy">
-
-  <p>Das Marmeladenglas ist also kein Zufall. Es ist eines der ersten Zeichen.</p>
-
-  <p>Deine Muskeln sind dein <strong style="color:var(--black)">Kraftwerk</strong>. Sie tragen dich die Treppe hoch, fangen dich auf, wenn du stolperst und stehen mit dir vom Boden auf. Wird dieses Kraftwerk Jahr für Jahr kleiner, wird jede Alltagsaufgabe ein Stück mühsamer. Magnesium, Kollagen oder Yoga kümmern sich darum nicht gezielt.</p>
-
-  <h2>Kraft ist wichtiger als jedes Anti-Aging</h2>
-
-  <p>Es geht nicht darum, jünger auszusehen. Es geht darum, ob du mit 75 deine Einkäufe noch selbst trägst. Ob du mit dem Enkelkind auf dem Boden spielst und ohne Hilfe wieder aufstehst. Ob du mit 80 noch allein in deiner Wohnung lebst.</p>
-
-  <p class="bold-pull">Keine Creme beantwortet diese Fragen. Deine Kraft schon. Und die gute Nachricht: <span style="color:var(--green-cta)">Muskeln reagieren in jedem Alter</span>, auch mit 40 oder 70 noch.<sup>5</sup></p>
-
-  <h2>Warum ausgerechnet Frauen oft zu wenig Kreatin haben</h2>
-
-  <p>Dein Körper bildet Kreatin jeden Tag selbst und nimmt es über Fleisch und Fisch auf. Rund 95 % davon stecken in den Muskeln.<sup>6</sup> Dort ist es ein schnell verfügbarer Energiespeicher für kurze, kraftvolle Bewegungen: heben, tragen, aufstehen.</p>
-
-  <p>Frauen haben im Schnitt kleinere Kreatinspeicher als Männer und nehmen über die Ernährung meist weniger auf.<sup>7</sup> In Deutschland wissen das die wenigsten.</p>
-
-  <h3>Was die EU geprüft und erlaubt hat</h3>
-  <ul class="check-list plain">
-    <li>Kreatin erhöht die körperliche Leistung bei Schnellkrafttraining im Rahmen kurzzeitiger intensiver körperlicher Betätigung.<sup>1</sup></li>
-    <li>Die tägliche Aufnahme von Kreatin kann die Wirkung von Krafttraining auf die Muskelkraft bei Erwachsenen über 55 Jahren verstärken.<sup>2</sup></li>
+  <h2>Die Frau mit den Gießkannen</h2>
+  <p>Am nächsten Morgen stand ich mit meinem Kaffee am Küchenfenster, schlecht gelaunt, und sah sie wieder: Margit von gegenüber.</p>
+  <p>Margit ist 71. Sie war vierzig Jahre lang Briefträgerin, und jeden Morgen gießt sie die jungen Bäume in unserer Straße. Mit zwei Zehn-Liter-Gießkannen. Eine in jeder Hand. Sie trägt sie den Gehweg hinauf, als wären es Handtaschen.</p>
+  <p>Das habe ich jahrelang gesehen, ohne darüber nachzudenken. An diesem Morgen schon.</p>
+  <p>Ich bin im Bademantel hinausgegangen, die Tasse noch in der Hand.</p>
+  <p>„Margit, wie machst du das?“</p>
+  <p>„Was?“</p>
+  <p>„Das da.“ Ich zeigte auf die Kannen.</p>
+  <p>Sie sah auf ihre Hände, als hätte sie die noch nie bemerkt. „Das ist Wasser, Susanne.“</p>
+  <p>„Zwanzig Liter!“</p>
+  <p>„Na und?“ Sie stellte die Kannen ab und musterte mich, so wie nur Briefträgerinnen mustern, die wissen, hinter welcher Tür was los ist. „Du siehst aus wie ich vor drei Jahren.“</p>
+  <p>Ich habe nichts gesagt. Das war Antwort genug.</p>
+  <figure>
+    <div class="ph r4x3"><span>Bild 3 · Comic-Panel 2: Freundin reicht den Beutel, „Probier 1 TL täglich“<br>4 : 3</span></div>
+  </figure>
+  <p>„Komm. Setz dich.“ Sie klopfte auf die Gartenbank. „Ich erzähl dir was. Aber lach nicht. Ich nehme seit zwei Jahren Kreatin. Jeden Morgen einen Löffel im Kaffee.“</p>
+  <p>Ich habe gelacht. Natürlich.</p>
+  <p>„Das ist doch was für Bodybuilder!“</p>
+  <p>„Genau das habe ich auch gesagt“, sagte Margit. „Meine Enkelin hat mich ausgelacht.“</p>
+  <p>Jule, 24, studiert in Köln Sportwissenschaft. Zu Margits 69. Geburtstag brachte sie keinen Blumenstrauß mit, sondern einen Beutel Pulver. „Oma, du schleppst Gießkannen. Du solltest wissen, was dein Körper dafür braucht.“</p>
+  <p>Margit gab wieder, was Jule ihr erklärt hatte, in ihren eigenen Worten:</p>
+  <p>„Muskeln sind wie ein Konto. Bis Anfang dreißig steht es auf Höchststand, danach bucht der Körper jedes Jahr ein bisschen ab, wenn man nichts dagegen tut.<sup class="fn"><a href="#quelle-1" aria-label="Quelle 1">1</a></sup> Und in jeder Muskelzelle liegt ein kleines Depot für kurze, kräftige Momente: einen Deckel aufdrehen, eine Tasche anheben, die letzten Stufen nehmen. Dieses Depot besteht aus Kreatin. Einen Teil bildet der Körper selbst, den Rest holt er sich aus dem Essen, vor allem aus Fleisch und Fisch.<sup class="fn"><a href="#quelle-2" aria-label="Quelle 2">2</a></sup> Frauen bilden im Schnitt etwas weniger und nehmen über das Essen auch weniger auf als Männer.<sup class="fn"><a href="#quelle-3" aria-label="Quelle 3">3</a></sup> Jule nennt das die Kraft-Lücke: den Abstand zwischen der Kraft, die der Alltag verlangt, und der, die noch bereitsteht. Die wächst leise. Man merkt es nicht. Bis ein Glas nicht mehr aufgeht.“</p>
+  <p>„Und warum hat mir das nie jemand gesagt?“</p>
+  <p>„Das habe ich Jule auch gefragt. Kreatin wurde jahrzehntelang fast nur an jungen Männern erforscht. Und an die verkauft. Auf der Dose war immer ein Bodybuilder. Frauen wie wir kamen in der Werbung nicht vor. In den Studien auch kaum.<sup class="fn"><a href="#quelle-4" aria-label="Quelle 4">4</a></sup>“</p>
+  <p>Ich saß auf Margits Gartenbank, im Bademantel, und war zum ersten Mal seit Monaten nicht müde, sondern wütend. Nicht auf Margit. Nicht auf meine Ärztin. Auf einen Satz: „In Ihrem Alter ist das normal.“</p>
+  <p>Dann gab mir Margit ihre Regel. Sie passte auf einen Bierdeckel:</p>
+  <ul class="liste">
+    <li>Ein Löffel am Morgen, im Kaffee. Das dauert zehn Sekunden.</li>
+    <li>Zehn Kniebeugen am Küchentisch. Festhalten ist erlaubt.</li>
   </ul>
+  <figure>
+    <div class="ph r4x3"><span>Bild 4 · Comic-Panel 3: Kaffeetasse, ein Löffel, Kniebeugen in der Küche<br>4 : 3</span></div>
+  </figure>
+  <p>„Ich war in meinem ganzen Leben nicht in einem Fitnessstudio“, sagte sie. „Ich war Briefträgerin. Der Löffel ist das Futter, die Kniebeugen sind der Reiz. Kraft braucht beides. Und wenn die Knie zwicken, frag vorher deine Ärztin.“</p>
+  <p>Kraft ist kein Gym-Thema. Kraft ist ein Alltagsthema.</p>
+  <a class="btn primary" href="https://angebot.souvea.de/">Souvea ansehen →</a>
 
-  <h2>„Aber macht Kreatin nicht aufgeschwemmt?“</h2>
+  <h2>Meine drei Einwände</h2>
+  <p>Ich bin Lehrerin. Ich glaube nichts, was ich nicht nachgefragt habe. Also hat Margit Jule angerufen, auf Lautsprecher. Jule klingt wie eine junge Frau, die schon viele Omas überzeugen musste.</p>
+  <p><b>„Geht davon die Waage nach oben?“</b></p>
+  <p>„Kreatin bindet Wasser in den Muskelzellen, dort, wo es hingehört. Zeigt die Waage anfangs ein bisschen mehr, ist das Wasser im Muskel, kein Fett. Bei den hohen Ladedosen aus dem Sport kann das Gewicht in der ersten Woche sichtbar steigen, über vier bis sechs Wochen zeigte sich das in Studien nicht mehr.<sup class="fn"><a href="#quelle-5" aria-label="Quelle 5">5</a></sup> Eine Ladephase braucht niemand. Ein systematisches Review zu Frauen fand keinen bedeutsamen Unterschied bei der Gewichtszunahme gegenüber den Vergleichsgruppen.<sup class="fn"><a href="#quelle-6" aria-label="Quelle 6">6</a></sup>“</p>
+  <p><b>„Ist das sicher?“</b></p>
+  <p>„Es ist kein Hormon, der Körper bildet den Stoff selbst, und er steckt in Fleisch und Fisch. Kreatin gehört zu den am besten untersuchten Substanzen im Sportbereich. Dasselbe Review fand bei Frauen keine erhöhten Beschwerden im Magen-Darm-Trakt und keine erhöhten Nieren- oder Leberprobleme.<sup class="fn"><a href="#quelle-7" aria-label="Quelle 7">7</a></sup> Wer eine Nierenerkrankung hat, schwanger ist, stillt oder regelmäßig Medikamente nimmt, fragt vorher die Ärztin. Das sage ich jeder.“</p>
+  <p><b>„Und warum nicht das Billigste aus der Drogerie?“</b></p>
+  <p>„Kreatin ist nicht gleich Kreatin. Achte auf Kreatin-Monohydrat, mikronisiert, damit es sich im Kaffee auflöst. Auf eine Reinheitszertifizierung mit einsehbarer Chargenanalyse. Auf keinen Zucker, keine Füllstoffe. Und am besten auf eine Marke, die für Frauen entwickelt wurde und nicht für den Kraftsport.“</p>
+  <p>Zum Schluss sagte Jule noch einen Satz, den ich mir notiert habe: „Rechnet in Wochen, nicht in Tagen.“</p>
+  <a class="btn primary" href="https://angebot.souvea.de/">Souvea ansehen →</a>
 
-  <p>Das fragt fast jede Frau zuerst. Hier die ehrlichen Antworten:</p>
-
-  <div class="tiles">
-    <div class="tile"><div class="t-icon">💧</div><strong>Aufgeschwemmt? Nein.</strong><p>Kreatin zieht Wasser in die Muskelzellen, nicht unter die Haut. Dein Gesicht wird davon nicht dicker.</p></div>
-    <div class="tile"><div class="t-icon">💪</div><strong>Muskelberge? Nein.</strong><p>Dafür bräuchte es jahrelanges hartes Training. Eine Portion am Tag, keine Ladephase mit 20 Gramm wie bei Sportlern.</p></div>
-    <div class="tile"><div class="t-icon">🛡️</div><strong>Sicher?</strong><p>Kreatin ist kein Hormon und kein Stimulans, sondern ein körpereigener Stoff, seit über 30 Jahren erforscht.<sup>8</sup></p></div>
-  </div>
-
-  <p><strong style="color:var(--black)">Und das Fitnessstudio?</strong> Brauchst du nicht. Muskeln brauchen Bewegung, um stärker zu werden – aber dafür reichen ein paar Minuten in deiner Küche.</p>
-
-  <hr class="section-divider">
-
-  <!-- PRODUCT -->
-  <h2>Ein Löffel Souvea Alltagsenergie statt vieler Dosen</h2>
-
-  <img src="assets/souvea-einruehren.jpg" alt="Souvea Alltagsenergie neben einem Glas Wasser, in das das Pulver eingerührt wird" class="product-img" width="1200" height="896" loading="lazy">
-
-  <p>Geschmacksneutral, in Sekunden in Kaffee, Wasser oder Joghurt gerührt. Ein Beutel reicht für 30 Tage.</p>
-
-  <div class="tiles three">
-    <div class="tile"><strong>Für deine Muskeln</strong><p>4.950 mg Kreatin-Monohydrat. Kreatin erhöht die körperliche Leistung bei Schnellkrafttraining im Rahmen kurzzeitiger intensiver körperlicher Betätigung.<sup>1</sup></p></div>
-    <div class="tile"><strong>Für deinen Alltag</strong><p>Vitamin B6, B12 und Pantothensäure. Sie tragen zur Verringerung von Müdigkeit und Ermüdung bei. Pantothensäure trägt außerdem zu einer normalen geistigen Leistung bei.</p></div>
-    <div class="tile"><strong>Für Muskeln und Knochen</strong><p>Vitamin D3. Es trägt zur Erhaltung einer normalen Muskelfunktion und normaler Knochen bei.</p></div>
-  </div>
-
-
-  <p>Rechne kurz nach: Kreatin, Vitamin D3, B5, B6 und B12 einzeln gekauft sind 5 Dosen im Schrank. Souvea ist ein Beutel, im 90-Tage-Paket mit dem exklusiven Leserinnen-Angebot <strong style="color:var(--black)">29,90 € im Monat</strong>. Das sind rund 99 Cent am Tag, weniger als ein Brötchen beim Bäcker.</p>
-
-  <div class="mid-cta">
-    <a href="https://angebot.souvea.de/" class="cta-button"><span class="cta-main">Souvea jetzt ansehen&nbsp;→</span><span class="cta-sub">und bis zu 25&nbsp;% sparen!</span></a>
-  </div>
-
-  <h2>Kreatin ist nicht gleich Kreatin</h2>
-
-  <p>Ein Großteil des Kreatins auf dem Markt kommt aus China. Bei einem Pulver, das du jeden Tag nimmst, zählt die Herkunft.</p>
-
-  <ul class="seals">
-    <li>Kreatin aus Deutschland</li>
-    <li>Jede Charge laborgeprüft, Zertifikat online einsehbar</li>
-    <li>Ohne Zucker, Farbstoffe und Aromen</li>
-    <li>Familienunternehmen aus Stuttgart</li>
-  </ul>
-
-
-  <h2>Deine ersten 90 Tage</h2>
-
-  <p>Kreatin wirkt nicht über Nacht. Es baut sich auf.</p>
-
+  <h2>Die Liste, Woche für Woche</h2>
+  <p>Margit gab mir einen Beutel zum Anfangen. Die Liste kam an die Kühlschranktür, der Rotstift daneben an einer Schnur.</p>
   <div class="timeline">
-    <div class="tl-item"><strong>Tag 1</strong><span>Ein Löffel in den Kaffee. Du schmeckst nichts.</span></div>
-    <div class="tl-item"><strong>Woche 1 bis 3</strong><span>Die Kreatinspeicher in deinen Muskeln füllen sich.</span></div>
-    <div class="tl-item"><strong>Ab Woche 4</strong><span>Bei täglicher Einnahme sind die Speicher weitgehend gefüllt.<sup>9</sup></span></div>
-    <div class="tl-item"><strong>Woche 12</strong><span>Der Löffel ist so normal wie der Kaffee. Aus einem Versuch ist ein Ritual geworden.</span></div>
+    <div class="crit"><div class="n">1</div><h3>Woche 1 und 2</h3><p>Nichts. Ich habe überlegt aufzuhören. Margit hat nur gesagt: „Wochen. Nicht Tage.“</p></div>
+    <div class="crit"><div class="n">3</div><h3>Woche 3</h3><p>Die Einkäufe habe ich in einem Gang aus dem Auto geholt. Gemerkt habe ich es erst im Flur, weil Jürgen sagte: „Du hast ja alles auf einmal.“ Nummer 3 habe ich durchgestrichen. Fast feierlich.</p></div>
+    <div class="crit"><div class="n">5</div><h3>Woche 5</h3><p>Ein Gurkenglas. Ich habe es aufgedreht, während ich Jürgen etwas erzählte. Erst als es offen war, habe ich begriffen, was ich gerade getan hatte. Jürgen hat nichts gesagt. Aber er hat gegrinst. Nummer 1.</p></div>
+    <div class="crit"><div class="n">7</div><h3>Woche 7</h3><p>Der Aufgang zum dritten Stock in der Schule, ohne Geländer. Oben habe ich nicht erst Luft geholt, sondern weitergeredet. Nummer 5.</p></div>
+    <div class="crit"><div class="n">9</div><h3>Woche 9</h3><p>Die Heftkiste, vom Parkplatz bis ins Klassenzimmer. Zwei Schüler wollten helfen. Ich habe „Danke, geht schon“ gesagt. Zum ersten Mal seit Langem habe ich es auch so gemeint. Nummer 2.</p></div>
+    <div class="crit"><div class="n">11</div><h3>Woche 11</h3><p>Lotta lag auf dem Teppich und rief: „Oma, komm!“ Ich bin runtergegangen. Und wieder hochgekommen, ohne den Sessel. Sie hat geklatscht. Ich habe kurz zum Fenster geschaut, weil mir die Augen feucht wurden. Nummer 6.</p></div>
   </div>
 
-  <p>„Wer nach zwei Wochen aufhört, hört auf, bevor die Speicher voll sind“, sagt Emma. „Gib deinem Körper die 90 Tage.“</p>
+  <p><b>Nummer 4</b>, die Wasserkiste, holt immer noch Jürgen. Das haben wir so entschieden. Ab Januar im Wechsel.</p>
+  <p>Ich will ehrlich sein: Das war meine Erfahrung. Jede Frau ist anders, und Kreatin ist kein Wunder. Bei mir hat es Wochen gedauert, und die Kniebeugen habe ich nicht ausgelassen. Ergebnisse sind individuell und nicht garantiert.</p>
 
-  <h2>Es fängt nicht mit 70 an. Aber du kannst heute anfangen.</h2>
+  <figure>
+    <img src="images/bild5-liste-kuehlschrank.webp" alt="Die Liste an der Kühlschranktür: fünf Punkte rot durchgestrichen, nur „Die Wasserkiste“ ist offen. Daneben hängt der Rotstift an einer Schnur" width="1143" height="854" loading="lazy">
+  </figure>
 
-  <p>„Das ist eben das Alter“ ist keine Antwort. Es ist nur eine Ausrede. Du hast eine bessere Antwort verdient.</p>
+  <h2>Machen Sie sich Ihre Liste</h2>
+  <p>Das ist der eine Rat, den ich weitergeben würde, ganz unabhängig von irgendeinem Pulver: Schreiben Sie heute drei Dinge auf, die Ihnen im Alltag wichtig sind und schwerer geworden sind. Das Glas. Die Einkaufstüten vom Auto bis in die Wohnung. Die Treppe. Geben Sie jedem eine Zahl von 1 bis 10.</p>
+  <p>Dann wieder nach vier, acht und zwölf Wochen.</p>
+  <p>Die Waage misst das nicht. Ihr Alltag schon.</p>
 
-  <p>Du hast jahrelang für andere gesorgt. Deine Kraft ist kein Luxus. Sie ist die Grundlage dafür, dass du auch in 20 Jahren noch für die Menschen da bist, die dir wichtig sind. Und für dich selbst.</p>
+  <h2>Was in einer Portion steckt</h2>
+  <p>Der Beutel, den Margit mir gab, heißt Souvea Alltagsenergie. Es ist tägliches Kreatin, entwickelt für Frauen ab 35, und keine Sportmarke mit Frauen-Etikett.</p>
+  <p>Eine Portion enthält:</p>
+  <ul class="liste">
+    <li><b>4.950 mg Kreatin-Monohydrat, mikronisiert.</b> Kreatin erhöht die körperliche Leistung bei Schnellkrafttraining im Rahmen kurzzeitiger, intensiver körperlicher Betätigung.<sup class="fn"><a href="#quelle-8" aria-label="Quelle 8">8</a></sup></li>
+    <li><b>Vitamin B6, B12 und Pantothensäure.</b> Tragen zu einem normalen Energiestoffwechsel bei und zur Verringerung von Müdigkeit und Ermüdung.</li>
+    <li><b>Vitamin D3.</b> Trägt zur Erhaltung einer normalen Muskelfunktion bei.</li>
+  </ul>
+  <p>Dazu: geschmacksneutral, ohne Zucker, ohne Füllstoffe, vegan. Ein Messlöffel am Morgen, in Kaffee, Joghurt oder Wasser. Ein Beutel (150 g) reicht für 30 Tage.</p>
 
-  <!-- OFFER -->
-  <div class="stack-dark" id="angebot">
-    <h2>Exklusiv für Leserinnen von Frauengesundheit Heute</h2>
+  <h2>Warum ich zu drei Monaten rate</h2>
+  <p>Nach drei Wochen habe ich selbst bestellt, gleich die Dreimonatskur. Die ersten zwei Wochen hätten mich fast zum Aufhören gebracht. Eine Pause mitten in der Routine wollte ich mir nicht noch einmal leisten.</p>
+  <p>Ehrlich gesagt hat sich das Bestellen komisch angefühlt. Ich habe 31 Jahre lang Geld für andere ausgegeben: für die Klassenkasse, für die Pflege meiner Mutter, für Lottas Fahrrad. Für meine eigene Kraft? Das kam mir fast verboten vor.</p>
+  <p>Dann habe ich gerechnet: rund 0,90 € am Tag. Mein Kaffee beim Bäcker kostet mehr als das Doppelte. Und der Löffel kommt in den Kaffee, den ich ohnehin trinke.</p>
+  <p>Für sich zu sorgen ist keine Eitelkeit. Es ist die Voraussetzung dafür, weiter für andere da sein zu können.</p>
 
+  <p>Kreatin braucht Wochen. Eine 30-Tage-Packung ist leer, bevor die meisten beurteilen können, ob sich etwas verändert. Bei mir war in Woche 2 noch nichts zu sehen. Das 90-Tage-Paket deckt den ganzen Zeitraum ab.</p>
 
-    <a href="https://angebot.souvea.de/" class="cta-button light"><span class="cta-main">Jetzt zum Angebot&nbsp;→</span><span class="cta-sub">und bis zu 25&nbsp;% sparen!</span></a>
-
-    <p class="cta-note" style="margin-top:18px;"><strong>Bitte beachte:</strong><br>Die Aktion ist ab der Veröffentlichung unseres Berichts 2 Wochen gültig, bevor sie abläuft.</p>
+  <!-- ANGEBOTS-BOX (löst die Sticky-Leiste aus) -->
+  <div class="cta" id="angebot">
+    <p style="margin-top:0">Kein Abo. Lieferung in 2 bis 4 Werktagen aus Deutschland.</p>
+    <div class="cta-title">Weihnachtsangebot bis 24.12.</div>
+    <a class="btn primary" id="cta1" href="https://angebot.souvea.de/">Zum Weihnachtsangebot →</a>
   </div>
 
-  <!-- FAQ SECTION -->
-  <div style="margin: 48px 0 20px;">
-    <h2 style="margin-top:0;">Häufige Fragen</h2>
-    <div id="faq-list">
+  <h2>Wenn es bei Ihnen nichts bringt</h2>
+  <p>Dann bekommen Sie Ihr Geld zurück. 90 Tage ab Zustellung. Ohne Rücksendung, egal ob Sie einen, zwei oder drei Beutel bestellt haben und ob sie schon geöffnet sind. Erstattet wird der Kaufpreis inklusive des ursprünglichen Versands. Die Garantie gilt einmal pro Kundin, Ihr gesetzliches Widerrufsrecht bleibt davon unberührt.</p>
+  <p>Die Kur läuft 90 Tage, die Garantie ebenfalls. Das Risiko liegt bei Souvea, nicht bei Ihnen.</p>
 
-      <div class="faq-item">
-        <button onclick="toggleFaq(this)"><span class="q">Muss ich dafür Sport machen?</span><span class="faq-icon">+</span></button>
-        <div class="faq-body"><p>Nein, du kannst sofort starten. Muskeln werden aber nur mit Bewegung stärker. Drei Übungen, während der Kaffee durchläuft: 10-mal ohne Hände vom Stuhl aufstehen, 10 Liegestütze an der Arbeitsplatte, 15-mal auf die Zehenspitzen. Die EU-Aussage für Erwachsene über 55 gilt in Verbindung mit regelmäßigem Krafttraining (Fußnote 2).</p></div>
-      </div>
+  <h2>Kurz gefragt</h2>
+  <dl class="faq">
+    <dt>Muss ich trainieren?</dt>
+    <dd>Kreatin und Bewegung gehören zusammen. Das war Margits ganzer Punkt mit den Kniebeugen. Es reichen kurze Einheiten im Alltag. Zehn Kniebeugen am Küchentisch, ein paar Mal die Woche, reichen als Reiz. Ohne Geräte, Festhalten erlaubt.</dd>
+    <dt>Wie lange reicht ein Beutel?</dt>
+    <dd>30 Tage bei einem Messlöffel pro Tag. Die empfohlene Verzehrmenge nicht überschreiten.</dd>
+    <dt>Muss ich es morgens nehmen?</dt>
+    <dd>Morgens passt zum Ritual, deshalb der Kaffee. Entscheidend ist, dass Sie es täglich nehmen.</dd>
+    <dt>Schmeckt man es?</dt>
+    <dd>Nein. Geschmacksneutral, löst sich in Kaffee, Wasser oder Joghurt. Ich merke es nicht.</dd>
+    <dt>Ist das ein Abo?</dt>
+    <dd>Nein. Einmalkauf.</dd>
+    <dt>Für wen ist Souvea nichts?</dt>
+    <dd>Bei Nierenerkrankungen, Schwangerschaft, Stillzeit, empfindlichem Magen-Darm-Trakt oder regelmäßiger Medikamenteneinnahme bitte vorher ärztlich klären.</dd>
+  </dl>
 
-      <div class="faq-item">
-        <button onclick="toggleFaq(this)"><span class="q">Warum nicht einfach günstiges Kreatin aus der Drogerie?</span><span class="faq-icon">+</span></button>
-        <div class="faq-body"><p>Kannst du machen. Reines Kreatin ist ein gutes Produkt. Souvea ist aber mehr als Kreatin: In einem Löffel stecken zusätzlich Vitamin B6, B12, Pantothensäure und Vitamin D3. Vitamin D trägt zur Erhaltung einer normalen Muskelfunktion bei und B6, B12 und Pantothensäure tragen zur Verringerung von Müdigkeit und Ermüdung bei. Dazu kommt: ohne Zucker, ohne Farbstoffe, ohne Aromen, hergestellt in Deutschland. Statt 5 Dosen im Schrank brauchst du nur eine, und einen Löffel am Morgen.</p></div>
-      </div>
+  <h2>Das Glas im Lehrerzimmer</h2>
+  <p>Letzte Woche, große Pause. Tanja, 58, Mathematik, stellte mir ein Glas Gewürzgurken auf den Tisch. Ohne ein Wort. Sie sah dabei zum Fenster.</p>
+  <p>Ich kannte diese Geste. Ich hatte sie selbst zwei Jahre lang gemacht.</p>
+  <p>Ich habe das Glas aufgedreht, ohne darüber nachzudenken, und es ihr zurückgeschoben. Plopp.</p>
+  <p>Tanja hat mich angesehen. „Wie machst du das?“</p>
+  <p>„Setz dich“, habe ich gesagt. „Ich erzähl dir was. Aber lach nicht.“</p>
+  <figure>
+    <div class="ph r4x3"><span>Bild 6 · Comic-Panel 4: Frau mit Einkaufstüten auf der Treppe, „Kraft ist kein Gym-Thema“<br>4 : 3</span></div>
+  </figure>
+  <p>Dieser Text ist dieses Gespräch, nur länger. Wenn Sie jemanden kennen, der gerade Gläser weiterreicht, dann geben Sie ihr dieses Gespräch weiter.</p>
 
-      <div class="faq-item">
-        <button onclick="toggleFaq(this)"><span class="q">Ich bin schon über 60. Lohnt sich das noch?</span><span class="faq-icon">+</span></button>
-        <div class="faq-body"><p>Muskeln reagieren in jedem Alter auf Bewegung, auch mit 60, 70 oder 90 noch.<sup>5</sup> Und für Erwachsene über 55 gilt die EU-Aussage: Die tägliche Aufnahme von Kreatin kann die Wirkung von Krafttraining auf die Muskelkraft verstärken (Bedingungen siehe Fußnote 2).</p></div>
-      </div>
+  <p class="ps"><b>P.S.</b> Am Sonntag hat Jürgen mir ein Glas hingestellt und gegrinst: „Machst du mal?“ Ich habe es aufgedreht, ohne Geschirrtuch. Zum ersten Mal war der Satz ein Scherz. Und ich konnte darüber lachen.</p>
+  <a class="btn primary" href="https://angebot.souvea.de/">Zum Weihnachtsangebot (bis 24.12.) →</a>
 
-      <div class="faq-item">
-        <button onclick="toggleFaq(this)"><span class="q">Ich esse wenig oder kein Fleisch. Ist das für mich interessant?</span><span class="faq-icon">+</span></button>
-        <div class="faq-body"><p>Über die Ernährung kommt Kreatin vor allem aus Fleisch und Fisch. Wer davon wenig isst, nimmt entsprechend weniger auf. Souvea ist vegan.</p></div>
-      </div>
-
-      <div class="faq-item">
-        <button onclick="toggleFaq(this)"><span class="q">Ich bin in den Wechseljahren oder nehme Hormone. Darf ich Souvea nehmen?</span><span class="faq-icon">+</span></button>
-        <div class="faq-body"><p>Kreatin ist kein Hormon. Wenn du Hormone oder andere Medikamente nimmst, sprich vorher kurz mit deiner Ärztin.</p></div>
-      </div>
-
-      <div class="faq-item">
-        <button onclick="toggleFaq(this)"><span class="q">Ich nehme schon Vitamin D. Kann ich Souvea trotzdem nehmen?</span><span class="faq-icon">+</span></button>
-        <div class="faq-body"><p>In den meisten Fällen ja. Eine Portion Souvea enthält 20 µg (800 I.E.) Vitamin D3, das sind 400 % des täglichen Referenzwerts. Nimmst du schon ein Vitamin-D-Präparat, rechne beides zusammen. Die Europäische Behörde für Lebensmittelsicherheit hält für Erwachsene bis zu 100 µg (4.000 I.E.) am Tag für unbedenklich. Wenn dir dein Arzt eine hohe Dosis verschrieben hat, sprich kurz mit ihm, bevor du Souvea dazunimmst.</p></div>
-      </div>
-
-      <div class="faq-item">
-        <button onclick="toggleFaq(this)"><span class="q">Ist Kreatin schlecht für die Nieren?</span><span class="faq-icon">+</span></button>
-        <div class="faq-body"><p>Bei gesunden Nieren nicht. Kreatin ist eines der am besten untersuchten Nahrungsergänzungsmittel und in den üblichen Mengen zeigen Studien bei gesunden Menschen keine Schäden an den Nieren. Wichtig zu wissen: Kreatin kann den Kreatinin-Wert im Blut leicht erhöhen. Das ist kein Zeichen für ein Nierenproblem, kann aber bei einer Blutuntersuchung falsch gedeutet werden. Sag deinem Arzt deshalb, dass du Kreatin nimmst. Wenn du eine Nierenerkrankung hast, nimm Souvea nur nach Rücksprache mit ihm.</p></div>
-      </div>
-
-      <div class="faq-item">
-        <button onclick="toggleFaq(this)"><span class="q">Fallen von Kreatin Haare aus?</span><span class="faq-icon">+</span></button>
-        <div class="faq-body"><p>Diese Sorge hören wir oft. Sie geht auf eine einzige kleine Studie von 2009 mit 20 jungen Rugbyspielern zurück. Darin stieg ein bestimmter Hormonwert leicht an. Haarausfall wurde in der Studie aber gar nicht untersucht und spätere Studien konnten den Effekt nicht bestätigen. Es gibt also keinen Beleg dafür, dass Kreatin zu Haarausfall führt.</p></div>
-      </div>
-
-      <div class="faq-item">
-        <button onclick="toggleFaq(this)"><span class="q">Ich habe einen empfindlichen Darm. Vertrage ich Souvea?</span><span class="faq-icon">+</span></button>
-        <div class="faq-body"><p>Souvea enthält Kreatin und vier Vitamine. Nimm es mit reichlich Flüssigkeit zu einer Mahlzeit, viele rühren es lieber in Joghurt. Bei Reizdarm oder einer Darmerkrankung frag vorher deine Ärztin.</p></div>
-      </div>
-
-      <div class="faq-item">
-        <button onclick="toggleFaq(this)"><span class="q">Kann ich es in heißen Kaffee rühren?</span><span class="faq-icon">+</span></button>
-        <div class="faq-body"><p>Ja. Einrühren und direkt trinken.</p></div>
-      </div>
-
-      <div class="faq-item">
-        <button onclick="toggleFaq(this)"><span class="q">Was passiert, wenn ich aufhöre?</span><span class="faq-icon">+</span></button>
-        <div class="faq-body"><p>Nichts Dramatisches. Es gibt keinen Entzug und keinen Jo-Jo-Effekt. Die Kreatinspeicher in deinen Muskeln leeren sich über einige Wochen langsam wieder, bis sie auf ihrem natürlichen Niveau sind. Dein Körper stellt Kreatin auch selbst her, nur eben weniger. Das Wasser, das in den ersten Wochen in die Muskeln gegangen ist, geht ebenfalls wieder.</p></div>
-      </div>
-
-      <div class="faq-item">
-        <button onclick="toggleFaq(this)"><span class="q">Ist das ein Abo?</span><span class="faq-icon">+</span></button>
-        <div class="faq-body"><p>Nein. Alle Pakete sind Einmalkäufe. Es gibt nichts zu kündigen und keine automatische Nachlieferung.</p></div>
-      </div>
-
-      <div class="faq-item">
-        <button onclick="toggleFaq(this)"><span class="q">Wann kommt meine Bestellung?</span><span class="faq-icon">+</span></button>
-        <div class="faq-body"><p>Das 2er- und 3er-Paket kommt kostenlos mit Premium-Versand in 2 bis 4 Tagen.</p></div>
-      </div>
-
-    </div>
-  </div>
-
-  <script>
-    function toggleFaq(btn) {
-      var body = btn.nextElementSibling;
-      var icon = btn.querySelector('.faq-icon');
-      var isOpen = body.style.display === 'block';
-      document.querySelectorAll('.faq-body').forEach(function(b) { b.style.display = 'none'; });
-      document.querySelectorAll('.faq-icon').forEach(function(i) { i.textContent = '+'; i.style.transform = 'rotate(0deg)'; });
-      if (!isOpen) {
-        body.style.display = 'block';
-        icon.textContent = '×';
-        icon.style.transform = 'rotate(90deg)';
-      }
-    }
-  </script>
-
-  <div class="cta-wrap">
-    <a href="https://angebot.souvea.de/" class="cta-button"><span class="cta-main">Jetzt zum Angebot&nbsp;→</span><span class="cta-sub">und bis zu 25&nbsp;% sparen!</span></a>
-  </div>
-
-  <div class="article-footer footnotes">
-    <p><sup>1</sup> Die positive Wirkung stellt sich bei einer täglichen Aufnahme von 3 g Kreatin ein. Die Angabe richtet sich an Erwachsene, die intensive körperliche Betätigung ausüben.</p>
-    <p><sup>2</sup> Die Angabe richtet sich an Erwachsene über 55 Jahre, die regelmäßig Krafttraining betreiben. Die positive Wirkung stellt sich bei einer täglichen Aufnahme von 3 g Kreatin in Verbindung mit Krafttraining ein, bei dem die Trainingsbelastung im Laufe der Zeit gesteigert wird und das mehrere Wochen lang mindestens dreimal pro Woche mit einer Intensität von mindestens 65–75 % der Maximalkraft (eine Wiederholung) durchgeführt wird.</p>
-    <p style="margin-top:14px;"><strong>Quellen:</strong> <sup>3</sup> Volpi E, Nazemi R, Fujita S (2004): Muscle tissue changes with aging. <em>Curr Opin Clin Nutr Metab Care</em> 7(4):405–410. · <sup>4</sup> Maltais ML, Desroches J, Dionne IJ (2009): Changes in muscle mass and strength after menopause. <em>J Musculoskelet Neuronal Interact</em> 9(4):186–197. · <sup>5</sup> Fiatarone MA et al. (1990): High-intensity strength training in nonagenarians. <em>JAMA</em> 263(22):3029–3034. · <sup>6</sup> Wyss M, Kaddurah-Daouk R (2000): Creatine and creatinine metabolism. <em>Physiological Reviews</em> 80(3):1107–1213. · <sup>7</sup> Smith-Ryan AE et al. (2021): Creatine Supplementation in Women's Health: A Lifespan Perspective. <em>Nutrients</em> 13(3):877. · <sup>8</sup> Kreider RB et al. (2017): International Society of Sports Nutrition position stand: safety and efficacy of creatine supplementation. <em>J Int Soc Sports Nutr</em> 14:18. · <sup>9</sup> Hultman E et al. (1996): Muscle creatine loading in men. <em>J Appl Physiol</em> 81(1):232–237. · Claim-Bedingungen: Verordnung (EU) Nr. 432/2012 und Durchführungsverordnung (EU) 2017/672.</p>
-    <p style="margin-top:14px;"><strong>ANZEIGE.</strong> Dieser Artikel ist eine Werbeanzeige von Souvea (Xuan Viet Linh Pham, Stuttgart). Frauengesundheit Heute ist ein Angebot von Souvea.</p>
-    <p style="margin-top:14px;">Nahrungsergänzungsmittel sind kein Ersatz für eine ausgewogene, abwechslungsreiche Ernährung und eine gesunde Lebensweise. Die angegebene empfohlene tägliche Verzehrsmenge darf nicht überschritten werden. Außerhalb der Reichweite von kleinen Kindern lagern. Nicht geeignet für Schwangere und Stillende. Die Inhalte dienen der Information und ersetzen keine ärztliche Beratung.</p>
-  </div>
-
-</div>
+  <h3>Quellen und Hinweise</h3>
+  <ol class="sources">
+    <li id="quelle-1">Apotheken Umschau, Beitrag zum Muskelabbau im Alter.</li>
+    <li id="quelle-2">Narrative Übersicht, Nutrients 2025, „Creatine Supplementation Beyond Athletics“.</li>
+    <li id="quelle-3">Smith-Ryan et al., Nutrients 2021 (geringere Zufuhr bei Frauen) sowie Nutrients 2025 (geringere körpereigene Bildung).</li>
+    <li id="quelle-4">Smith-Ryan et al., Nutrients 2021, „Creatine Supplementation in Women's Health: A Lifespan Perspective“.</li>
+    <li id="quelle-5">Narrative Übersicht, Nutrients 2025 (Wasser und Gewicht unter Kreatin).</li>
+    <li id="quelle-6">de Guingand et al., Nutrients 2020, systematisches Review mit Metaanalyse zu Nebenwirkungen bei Frauen.</li>
+    <li id="quelle-7">de Guingand et al., Nutrients 2020.</li>
+    <li id="quelle-8">Die positive Wirkung stellt sich bei einer täglichen Aufnahme von 3 g Kreatin ein. Gesundheitsbezogene Angabe nach Verordnung (EU) Nr. 432/2012.</li>
+  </ol>
+</main>
 
 <footer class="site-footer">
+  <p class="disclaimer">Persönliche Erfahrung einer einzelnen Kundin. Ergebnisse können individuell unterschiedlich ausfallen und zeigen sich, wenn überhaupt, erst nach mehreren Wochen. Dieser Erfahrungsbericht ist Werbung: Souvea ist Herstellerin und Verkäuferin des beschriebenen Produkts. Nahrungsergänzungsmittel sind kein Ersatz für eine abwechslungsreiche, ausgewogene Ernährung und eine gesunde Lebensweise. Die angegebene empfohlene Verzehrmenge darf nicht überschritten werden. Außerhalb der Reichweite von kleinen Kindern lagern. Bei Nierenerkrankungen, Schwangerschaft, Stillzeit oder regelmäßiger Medikamenteneinnahme vorher ärztlichen Rat einholen. Alle Preise sind Endpreise, Umsatzsteuer wird nicht ausgewiesen (Kleinunternehmerregelung § 19 UStG).</p>
   <p>Copyright © Frauengesundheit Heute 2026</p>
   <p>Frauengesundheit Heute ist ein Angebot von Souvea</p>
   <p><a href="impressum.html">Impressum</a> &nbsp;·&nbsp; <a href="datenschutz.html">Datenschutzerklärung</a> &nbsp;·&nbsp; <a href="#" id="cookie-settings">Cookie-Einstellungen</a></p>
 </footer>
-<script src="assets/consent.js"></script>
-  <!-- Souvea: fbclid und UTM-Parameter vom Artikel an die Salespage weitergeben.
-     Einfügen im Artikel (frauengesundheit-heute.de/b) direkt vor </body>. -->
+
 <script>
-(function () {
-  var keys = ['fbclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
-  var p = new URLSearchParams(location.search);
-  document.querySelectorAll('a[href*="angebot.souvea.de"]').forEach(function (a) {
-    try {
-      var u = new URL(a.href);
-      keys.forEach(function (k) {
-        if (p.get(k) && !u.searchParams.has(k)) u.searchParams.set(k, p.get(k));
-      });
-      a.href = u.toString();
-    } catch (e) {}
-  });
+(function(){
+  var t=document.getElementById('cta1'), b=document.body;
+  function on(){b.classList.add('cta-on')}
+  if(!t) return;
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){on();io.disconnect()}})},{threshold:.15});
+    io.observe(t);
+  } else { on(); }
 })();
 </script>
-
+<script src="assets/consent.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
