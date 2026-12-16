@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Seit wann ist das so schwer? | Souvea</title>
+<title>Seit wann ist das so anstrengend? | Souvea</title>
 <meta name="robots" content="noindex">
 <meta name="facebook-domain-verification" content="3i547vt679aynchf5ufw8qrwh3qw13" />
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -127,6 +127,24 @@ blockquote{margin:16px 0;padding:12px 16px;border-left:4px solid var(--green);ba
 .method{list-style:none;padding:0;margin:0 0 6px}
 .method li{padding:7px 0 7px 30px;position:relative;font-size:18px;line-height:1.45}
 .method li::before{content:"✓";position:absolute;left:4px;color:var(--green-dark);font-weight:800}
+.cta-title{font-weight:800;color:var(--navy);font-size:19px;line-height:1.3;margin-bottom:8px}
+.liste{margin:16px 0;padding-left:28px}
+.liste li{margin:8px 0;padding-left:4px;line-height:1.45}
+.liste li::marker{color:var(--green-dark);font-weight:700}
+/* Preistabelle */
+.offer{width:100%;border-collapse:collapse;table-layout:fixed;margin:22px 0;font-size:13.5px;line-height:1.35}
+.offer th,.offer td{padding:10px 2px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+.offer tr>:first-child{width:21%}
+.offer thead th{color:var(--navy);font-weight:800;font-size:15px}
+.offer thead small{display:block;font-size:11px;font-weight:600;color:var(--green-dark)}
+.offer tbody th{text-align:left;padding-left:0;font-weight:500;color:var(--muted)}
+.offer .best{background:var(--aqua);font-weight:700;border-left:2px solid var(--green-dark);border-right:2px solid var(--green-dark)}
+.offer thead .best{border-top:2px solid var(--green-dark)}
+.offer tbody tr:last-child .best{border-bottom:2px solid var(--green-dark)}
+@media (min-width:700px){.offer{font-size:17px}.offer th,.offer td{padding:12px 10px}.offer thead th{font-size:18px}.offer thead small{font-size:13px}}
+/* Fußnote und Quellen */
+.notes{border-top:1px solid var(--line);margin-top:30px;padding-top:8px}
+.page .notes p{font-size:14px;line-height:1.5;color:var(--muted);margin:10px 0}
 .btn{display:grid;place-items:center;text-align:center;text-decoration:none;font-weight:800;font-size:18px;padding:16px 14px;min-height:54px;border-radius:6px;margin:14px 0 6px;letter-spacing:-.2px}
 .btn.primary{background:var(--green-dark);color:#fff}
 .btn.primary:hover{background:var(--green-hover)}
@@ -190,17 +208,10 @@ body.cta-on .sticky,body.cta-on .bottombar{opacity:1;transform:none;pointer-even
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sticky,.bottombar{transition:none}}
 </style>
-   <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "zti12vmpn3");
-</script>
 </head>
 <body>
 
-<!-- Sticky-CTA: erscheint, sobald die erste Angebots-Box sichtbar war -->
+<!-- Sticky-CTA: erscheint, sobald der erste Button (#cta1) sichtbar war -->
 <a class="sticky" href="https://angebot.souvea.de/">Verfügbarkeit prüfen →</a>
 <div class="bottombar" aria-label="Angebot">
   <div class="note"><b>90 Tage</b><span>Garantie</span></div>
@@ -216,182 +227,127 @@ body.cta-on .sticky,body.cta-on .bottombar{opacity:1;transform:none;pointer-even
 
 <main class="page">
 
-  <div class="kicker"><b>Erfahrungsbericht</b><span>Veröffentlicht 08.12.2026</span></div>
+  <div class="kicker"><b>Veröffentlicht 03.12.26</b></div>
 
-  <h1>Seit wann ist das so schwer?</h1>
-  <p class="subhead">„Sie sind 46, das ist normal“, sagten mir zwei Ärzte. Erst eine einzige Frage meiner Ernährungsberaterin erklärte, warum mir alles plötzlich so schwerfiel.</p>
-
-  <div class="intro">
-    <p>Ich weiß noch genau, wann ich aufgehört habe, darüber nachzudenken.</p>
-    <p>Morgens in der Küche. Marmeladenglas. Ich musste zweimal ansetzen. Meine Tochter stand daneben. Sie hat es gesehen, nichts gesagt. Ich auch nicht.</p>
-    <p>Irgendwann macht man das einfach nicht mehr zum Thema.</p>
-    <p>Kurz danach fragte sie, ob wir am Wochenende zum See fahren. Ich habe nein gesagt. Nicht weil ich keine Lust hatte. Sondern weil ich nicht wusste, ob ich die Kraft dafür haben würde.</p>
-    <p>Das war der Moment, in dem ich merkte: Ich plane mein Leben nicht mehr um das, was ich möchte. Ich plane es um das, was ich noch kann.</p>
-  </div>
+  <h1>Seit wann ist das so anstrengend?</h1>
+  <p class="lead">Warum vielen Frauen nach den Wechseljahren die Kraft im Alltag abhandenkommt und warum die Forschung heute anders darauf schaut als noch vor zehn Jahren</p>
 
   <div class="author">
-    <img class="avatar" src="images/susanne.jpg" alt="Susanne M." width="52" height="52">
-    <div class="who"><b>Susanne M., 51, Lehrerin aus Hannover</b><span>Protokoll: Mathilde Groß, Female Health Expert · Senior-Editor · Frauengesundheit Heute</span></div>
+    <div class="who"><span>Redaktion · Lesezeit 6 Minuten</span></div>
   </div>
 
+  <p>Es fängt selten mit etwas Großem an.</p>
+  <p>Es fängt mit einem Marmeladenglas an. Zweiter Versuch, mit beiden Händen. Dritter Versuch, mit dem Geschirrtuch. Irgendwann schiebt man es jemandem hin und sagt beiläufig: „Machst du mal?“</p>
   <figure>
-    <img src="images/bild1-kueche.jpg" alt="Susanne versucht in der Küche ein Marmeladenglas zu öffnen, ihre Tochter schaut zu" width="1344" height="756">
-    <figcaption><b>Bild 1:</b> Morgens in der Küche. Ich musste zweimal ansetzen. Meine Tochter hat es gesehen.</figcaption>
+    <img src="images/bild1-marmeladenglas.jpg" alt="Marmeladenglas, Geschirrtuch, Löffel und ein Butterbrot auf dem Küchentisch" width="1344" height="1008">
   </figure>
+  <p>Dann die Einkaufstüten, die man seit einer Weile in zwei Gängen aus dem Auto holt. Die Treppe, nach der man oben kurz durchatmet, bevor man weiterredet. Das Aufstehen vom Teppich, bei dem die Sofakante plötzlich sehr praktisch ist.</p>
+  <p>Einzeln ist nichts davon ein Drama. Zusammen bauen sie den Tag um, so langsam, dass man es nicht merkt. Man denkt nicht „das schaffe ich nicht mehr“. Man denkt „heute nicht“.</p>
+  <p>Und wenn man es doch anspricht, kommt fast immer derselbe Satz: <i>Das ist eben das Alter.</i></p>
 
-  <p>Ich bin Lehrerin. Ich stehe seit 23 Jahren vor Klassen. Ich habe Abiturprüfungen mitgeschrieben, Elternabende moderiert und gleichzeitig meine Mutter gepflegt. Ich bin jemand, der funktioniert.</p>
-  <p><b>Bis ich es nicht mehr war.</b></p>
-  <p>Nicht von einem Tag auf den anderen. Schleichend. So, wie man im Winter nicht merkt, wann es dunkel wird. Es ist hell, und dann ist es dunkel, und man weiß nicht genau, wann das passiert ist.</p>
+  <h2>Es ist nicht einfach das Alter. Es sind zwei Vorgänge, die zusammenlaufen</h2>
+  <p><b>Das Konto.</b> Bis Anfang dreißig steht die Muskelmasse auf Höchststand. Danach baut der Körper ab, wenn er keinen Grund bekommt, sie zu behalten. Zunächst langsam, ab etwa 50 schneller. Es gibt keinen Kontoauszug und keinen Schmerz. Eine einzelne Abbuchung merkt niemand. Dreißig Jahre davon merkt man am Marmeladenglas.</p>
+  <p><b>Das Depot.</b> Jede Muskelzelle hält einen kleinen Vorrat für kurze, kräftige Bewegungen bereit: einen Deckel aufdrehen, eine Tasche anheben, die letzten Stufen nehmen. Dieser Vorrat besteht aus Kreatin. Einen Teil bildet der Körper selbst, den Rest holt er sich aus dem Essen, vor allem aus Fleisch und Fisch. Eine normale Mischkost liefert etwa ein bis zwei Gramm am Tag. Frauen bilden im Schnitt etwas weniger selbst und nehmen über die Ernährung weniger auf als Männer.</p>
+  <p>Der Abstand zwischen der Kraft, die der Alltag verlangt, und der, die noch bereitsteht, wächst leise. Er zeigt sich nicht im Spiegel. Er zeigt sich am Glas.</p>
 
-  <h2>Wie es angefangen hat und warum ich es lange ignoriert habe</h2>
-  <p>Die erste Veränderung, die mir aufgefallen ist: Ich schaffte es nach der Schule nicht mehr, noch etwas zu erledigen. Früher bin ich nach Hause gefahren, habe noch Einkäufe gemacht, gekocht, die Post sortiert. Irgendwann um halb fünf landete ich auf dem Sofa und stand erst wieder auf, wenn mein Mann nach Hause kam.</p>
-  <p>Ich habe es auf den Stress geschoben. Dann auf die Jahreszeit. Dann auf das Alter.</p>
-  <p>Mein Frauenarzt, damals vor vier Jahren: „Sie sind 46. Das ist normal.“</p>
-  <p>Meine Hausärztin: Blutbild unauffällig. Schilddrüse in Ordnung. „Sie schlafen zu wenig und haben zu viel Stress.“</p>
-  <p>Ich nickte. Man nickt, wenn eine Ärztin das sagt.</p>
-
-  <figure>
-    <img src="images/bild2-wanderschuhe.jpg" alt="Schmutzige Wanderschuhe und ein Rucksack am Haken im Flur" width="1152" height="864" loading="lazy">
-    <figcaption><b>Bild 2:</b> Meine letzte Wanderung vor der Pause. Drei Stunden, flaches Gelände. Ich bin am nächsten Tag nicht aus dem Bett gekommen.</figcaption>
-  </figure>
-
-  <h2>Was die Erschöpfung Stück für Stück mitgenommen hat</h2>
-  <p>Ich hatte eine Liste im Kopf. Sachen, die ich „irgendwann“ wieder machen würde. Die Wandergruppe mit meiner Schwester. Das Wochenende in Amsterdam, das wir seit zwei Jahren verschieben. Zumba, seit Herbst 2023 nicht mehr gegangen: „zu müde nach der Arbeit.“</p>
-  <p>Was ich nicht auf der Liste hatte: die kleinen Dinge. Dass ich beim Einkaufen den Parkplatz nah wählte, nicht weit. Dass ich beim Kochen einen Stuhl in die Küche holte. Dass ich am Elternabend auf dem Parkplatz noch zehn Minuten im Auto saß, bevor ich rein konnte.</p>
-  <p><b>Kennen Sie das?</b> Wenn man anfängt, seinen Tag so zu bauen, dass möglichst wenig Kraft draufgeht?</p>
-  <p>Mein Mann hat es als Erster ausgesprochen. Er hat nicht etwas Böses gesagt. Er hat mich angeschaut und gesagt: „Du bist irgendwie kleiner geworden.“ Er meinte nicht die Körpergröße.</p>
-  <p>Er hatte recht.</p>
-
-  <figure>
-    <img src="images/bild3-stuhl.jpg" alt="Ein Holzstuhl mit Strickjacke mitten in der schmalen Küche" width="1152" height="864" loading="lazy">
-    <figcaption><b>Bild 3:</b> Der Stuhl in der Küche. Den habe ich irgendwann reingestellt, ohne es groß zu bemerken.</figcaption>
-  </figure>
-
-  <h2>Die Frage, die vier Jahre lang niemand gestellt hat</h2>
-  <p>Ich war bei einer Ernährungsberaterin, nicht wegen der Müdigkeit, sondern weil ich trotz unveränderter Ernährung zunahm. Sie fragte nach meinem Alltag. Ich erzählte. Irgendwann sagte sie:</p>
-  <p><b>„Seit wann haben Sie keine Periode mehr?“</b></p>
-  <p>Ich rechnete nach. Seit gut vier Jahren, ungefähr. Sie sagte: „Und seit wann fühlen Sie sich so?“ Ich sagte: seit gut vier Jahren, ungefähr.</p>
-  <p>Sie hat mich angeschaut. „Frau M., das ist kein Zufall. Und das hat Ihnen noch niemand so erklärt, oder?“</p>
-
-  <h2>„Ihr Körper hat nicht weniger Willenskraft. Er hat weniger Strom.“</h2>
-  <p>Sie nahm ein Blatt Papier und zeichnete eine Zelle.</p>
-  <p>„Stellen Sie sich jede Muskelzelle Ihres Körpers als ein kleines Kraftwerk vor. Dieses Kraftwerk hat einen Energiespeicher. Der wird ständig nachgefüllt und wieder verbraucht. So lange das funktioniert, haben Sie die Kraft für alles: Treppe steigen, einen langen Tag durchhalten, abends noch klar denken.“</p>
-  <p>„Der Stoff, der diesen Speicher bildet, heißt Kreatin. Frauen haben davon von Natur aus weniger als Männer: rund 70 bis 80 Prozent des Speichers, den ein Mann hat. Und ab Mitte dreißig, verstärkt in den Wechseljahren, füllt der Körper diesen Speicher schlechter nach.“</p>
-  <p>Ich sagte: Kreatin, ist das nicht das Zeug aus dem Fitnessstudio?</p>
-  <blockquote>Sie lächelte. „Genau das denken alle. Kreatin ist kein Fitnessmittel. Es ist der Energiestoff jeder Zelle, die schnell Strom braucht. Ihr Herz. Ihr Gehirn. Ihre Muskeln. Der Grund, warum Sie nachmittags wegsacken, warum die Treppe mehr anstrengt als früher, warum der Name nicht einfällt: Das ist nicht Alter. Das ist ein Speicher, der nicht mehr voll ist.“</blockquote>
-
-  <figure>
-    <img src="images/bild5-zeichnung.jpg" alt="Handzeichnung: volle Batterie, Pfeil, fast leere Batterie" width="1344" height="1008" loading="lazy">
-    <figcaption><b>Bild 4:</b> Die Zeichnung. Links der volle Speicher. Rechts wie er aussieht, wenn er nicht mehr nachgefüllt wird.</figcaption>
-  </figure>
-
+  <h2>Die Rechnung, die Ihnen vermutlich noch niemand vorgeschlagen hat</h2>
+  <p>Nehmen Sie sich dafür eine Minute, sie kostet nichts.</p>
   <div class="studybox">
-    <b>Was die Untersuchungen zeigen</b>
-    <p>Sie zeigte mir eine Untersuchung an Frauen zwischen 58 und 71: Nach einer Woche zellulärer Kreatin-Unterstützung drückten sie an der Beinpresse messbar mehr und standen schneller vom Stuhl auf. Und eine andere Auswertung: Bei Frauen, die Kreatin einnahmen, verbesserten sich Konzentration und die Fähigkeit, mentale Aufgaben durchzuhalten, deutlicher als in der Vergleichsgruppe.</p>
+  <p><b>Erste Zahl:</b> Wie viele Jahre ist Ihre letzte Periode her?</p>
+  <p><b>Zweite Zahl:</b> Seit wann genau fühlt sich Ihr Alltag körperlich schwerer an als früher?</p>
   </div>
-  <p>„Das Gehirn läuft auf demselben System wie der Muskel“, sagte sie. „Deshalb ist Brain Fog bei dieser Zielgruppe kein anderes Thema. Es ist dasselbe Thema.“</p>
+  <p>Bei sehr vielen Frauen liegen diese beiden Zahlen näher beieinander, als sie dachten. Und kaum eine hat sie je nebeneinandergelegt.</p>
+  <p>Das ist kein Zufall. Mit dem Rückgang der Östrogene beschleunigt sich der Verlust an Muskel- und Knochenmasse. Viele Frauen führen die Erschöpfung allein auf die Hormone zurück und warten darauf, dass es „vorbeigeht“. Der Muskelverlust geht aber nicht vorbei. Er läuft weiter, jedes Jahr ein Stück.</p>
+  <p>Der Unterschied: Beim Muskel lässt sich etwas tun.</p>
 
-  <h2>„Und warum nicht einfach aus der Drogerie?“</h2>
-  <p>Das habe ich gefragt. Sie hat genickt, als hätte sie das erwartet.</p>
-  <p>„Kreatin ins Blut zu bekommen schafft jede Dose. Aber im Blut nützt es niemandem. Es muss in die Zelle. Und dieser Transport ist der Engpass.“</p>
-  <p>Sie erklärte: Die Nährstoffkombination entscheidet, wie viel im Zellspeicher ankommt. Das Kreatin muss in der richtigen Form vorliegen: Kreatin-Monohydrat, mikronisiert, damit es sich löst und nicht im Körper verpufft. Und es braucht die richtigen Co-Faktoren: B-Vitamine, die den Energiestoffwechsel der Zelle aktiv unterstützen, und Vitamin D3, das für die Muskelfunktion mitverantwortlich ist.</p>
-  <p>„Eine normale Dosis günstiges Kreatin-Pulver, ohne diese Kombination, bringt das Kreatin bis vor die Tür der Zelle. <u>Die Tür bleibt trotzdem zu.</u>“</p>
+  <h2>Das Wort, bei dem die meisten Frauen abschalten</h2>
+  <p>Es heißt Kreatin.</p>
+  <p>Wenn Sie jetzt an Bodybuilder, Eiweißshakes und schwarze Dosen mit Neonschrift denken: Das geht fast allen so. Genau das ist der Grund, warum Kreatin jahrzehntelang an Frauen vorbeigegangen ist, obwohl es für sie womöglich interessanter ist als für die Männer im Fitnessstudio.</p>
+  <p>Kreatin ist kein Sportmittel und kein Hormon. Es ist ein körpereigener Stoff, den Leber, Nieren und Bauchspeicheldrüse täglich selbst herstellen, und er steckt in Fleisch und Fisch. Das Pulver aus dem Fitnessregal ist nichts anderes als derselbe Stoff in konzentrierter Form.</p>
+  <p>Warum hat Ihnen das niemand gesagt? Weil Kreatin dreißig Jahre lang überwiegend an jungen, sportlichen Männern erforscht und an junge, sportliche Männer verkauft wurde. Frauen waren in den Studien lange unterrepräsentiert, und Fachleute weisen bis heute darauf hin, dass die Datenlage für Frauen dünner ist. Das ist keine Verschwörung. Es ist eine Lücke, und sie schließt sich gerade.</p>
 
-  <p>Sie schrieb mir auf, worauf ich achten soll: Kreatin-Monohydrat, mikronisiert. Dazu B6, B12, Pantothensäure und Vitamin D3 in derselben Portion. Reinheitszertifiziert, keine Füllstoffe, keine Süßungsmittel. Eine Marke, die für diese Zielgruppe entwickelt wurde, nicht eine Sportmarke mit Frauen-Etikett.</p>
-  <p>„Und geben Sie dem Körper drei Monate. Nicht drei Wochen. Ich sage Ihnen jetzt schon: In den ersten zehn Tagen passiert scheinbar nichts. Das täuscht.“</p>
-  <p><b>Ich habe danach ein Präparat gefunden, das genau diese Punkte erfüllt. <a href="https://angebot.souvea.de/" id="cta-text1">Hier können Sie es sich ansehen →</a></b><br>
-  Wie es mir in den ersten Wochen damit ging, erzähle ich unten.</p>
+  <h2>Was sich inzwischen bei Frauen nach den Wechseljahren zeigt</h2>
+  <p>Eine Metaanalyse kommt zu dem Ergebnis, dass postmenopausale Frauen, die Kreatin mit Krafttraining kombinieren, deutlicher an Muskelkraft und fettfreier Masse gewinnen als Frauen, die nur trainieren. In einer Untersuchung über 52 Wochen verlangsamte die Kombination zusätzlich den Verlust an Knochendichte an der Hüfte.</p>
+  <p>Ehrlich bleibt dabei: Kreatin ist kein Wundermittel und ersetzt keine Hormontherapie. Das Verständnis der Wirkung bei Frauen in dieser Lebensphase ist noch im Entstehen. Wer Ihnen etwas anderes verspricht, verkauft Ihnen etwas.</p>
+  <p>Was dagegen feststeht: Die Kombination aus Kreatin und Krafttraining ist bei Menschen über 55 so gut belegt, dass die Europäische Union eine entsprechende Aussage ausdrücklich zugelassen hat. Sie lautet, dass die tägliche Aufnahme von Kreatin die Wirkung von Krafttraining auf die Muskelkraft bei Erwachsenen über 55 Jahren verstärken kann.*</p>
+  <p>Diese Altersgruppe ist in der Zulassung ausdrücklich genannt. Für Frauen über 55 ist genau das die relevante Information, und die wenigsten haben sie je gehört.</p>
 
-  <h2>Sie hatte recht mit den zehn Tagen</h2>
-  <p>Ich habe Souvea Alltagsenergie bestellt. Ein Pulver, geschmacksneutral, ein Messlöffel am Morgen in den Kaffee. Man schmeckt nichts.</p>
-  <p>Tag eins bis sieben: nichts. Dieselbe Treppe, dieselbe Müdigkeit um vier. Am achten Tag habe ich den Beutel fast in den Schrank gestellt.</p>
-  <p>Was ich in dieser Zeit nicht damit verbunden habe: Ich saß am Mittwochabend um halb acht noch am Schreibtisch und korrigierte Hefte. Nicht weil ich musste. Weil ich einfach weitergemacht habe, ohne es zu merken.</p>
-  <p>Meine Ernährungsberaterin hat später gesagt: „Der Kopf merkt es als Erstes. Die Muskeln kommen eine Woche später.“</p>
+  <h2>Die drei Sorgen, die fast jede Frau zuerst hat</h2>
+  <p><b>„Davon nehme ich zu.“</b> Kreatin bindet Wasser, und zwar in der Muskelzelle, nicht unter der Haut. Bei den hohen Ladedosen aus dem Sport kann das Gewicht in der ersten Woche sichtbar steigen; in Studien über vier bis sechs Wochen zeigte sich das nicht mehr. Eine Ladephase braucht niemand. Ein systematisches Review zu Frauen fand keinen bedeutsamen Unterschied bei der Gewichtszunahme gegenüber den Vergleichsgruppen.</p>
+  <p><b>„Das geht auf die Nieren.“</b> Dasselbe Review fand bei Frauen keine erhöhten Beschwerden im Magen-Darm-Trakt und keine erhöhten Nieren- oder Leberprobleme. Wer allerdings eine Nierenerkrankung hat oder dauerhaft Medikamente einnimmt, holt vorher ärztlichen Rat ein. Das gilt für jedes Nahrungsergänzungsmittel.</p>
+  <p><b>„Dann greift das in meine Hormone ein.“</b> Nein. Kreatin ist kein Hormon, wirkt nicht wie eines und beeinflusst den Hormonhaushalt nicht.</p>
 
-  <figure>
-    <img src="images/bild7-notizbuch.jpg" alt="Offenes Notizbuch: Woche 1: müde, müde, müde. Woche 3: gestern Abend noch Spaziergang" width="1152" height="864" loading="lazy">
-    <figcaption><b>Bild 5:</b> Das Notizbuch, in das ich angefangen habe, die Tage aufzuschreiben. Erste Einträge: müde, müde, müde. Woche drei: gestern Abend noch Spaziergang.</figcaption>
-  </figure>
+  <h2>Muss ich jetzt ins Fitnessstudio?</h2>
+  <p>Nein. Aber ganz ohne Belastung geht es nicht, und das sollte Ihnen niemand verschweigen.</p>
+  <p>Kreatin füllt das Depot. Den Muskel bauen müssen Sie. Das Pulver allein tut wenig, die Kniebeuge allein tut weniger, als sie könnte. Erst zusammen ergibt es ein Ergebnis. So steht es auch in der zugelassenen Aussage.</p>
+  <p>In der Praxis heißt das: an drei Tagen pro Woche ein paar Minuten, in denen die Muskeln wirklich etwas zu tun bekommen. Zehnmal vom Küchenstuhl aufstehen, ohne die Hände zu benutzen. Kniebeugen an der Arbeitsplatte, eine Hand darf sich festhalten. Eine volle Wasserflasche in jeder Hand, beide Arme hoch. Entscheidend ist, dass die letzten Wiederholungen spürbar schwer sind.</p>
+  <p>Kein Studio. Kein Vertrag. Keine Sportkleidung. Aber auch kein Nichtstun. Wer Beschwerden an Knie, Hüfte oder Rücken hat, klärt das vorher ärztlich ab.</p>
 
-  <div class="timeline">
-    <h3>Wie es weiterging, Woche für Woche</h3>
-    <div class="crit"><div class="n">2</div><h3>Woche 2</h3><p>Ich bin zweimal wach geworden statt viermal. Ich habe es auf kühlere Nächte geschoben.</p></div>
-    <div class="crit"><div class="n">3</div><h3>Woche 3</h3><p>Ich bin nach der Schule nach Hause gefahren und habe Einkäufe gemacht, gekocht, die Post sortiert. Wie früher. Ich habe es erst beim Einschlafen gemerkt.</p></div>
-    <div class="crit"><div class="n">4</div><h3>Woche 4</h3><p>Meine Tochter fragte am Samstag, ob wir zum See fahren. Ich habe ja gesagt.</p></div>
-    <div class="crit"><div class="n">7</div><h3>Woche 7</h3><p>Ich habe meiner Schwester geschrieben, dass ich im September bei der Wandergruppe dabei bin. Sie hat zurückgeschrieben: „Wer bist du und was hast du mit meiner Schwester gemacht?“</p></div>
-  </div>
+  <h2>Machen Sie sich Ihre Liste</h2>
+  <p>Das ist der eine Rat, den wir unabhängig von jedem Produkt geben würden.</p>
+  <p>Nehmen Sie einen Zettel und schreiben Sie auf, was Sie im Alltag nicht mehr selbst machen. Nicht, was Sie nicht mehr <i>können</i>, sondern was Sie weiterreichen, verschieben oder in zwei Gängen erledigen. Die meisten Frauen haben in zwei Minuten fünf oder sechs Punkte beisammen, und das Erschreckende ist, wie leicht sie einem einfallen.</p>
+  <p>Das Glas. Die Einkaufstüten vom Auto bis in die Wohnung. Die Wasserkiste. Die Treppe ohne Geländer. Das Aufstehen vom Boden.</p>
+  <p>Geben Sie jedem Punkt eine Zahl von 1 bis 10. Dann wieder nach vier, nach acht und nach zwölf Wochen.</p>
+  <p>Die Waage misst das nicht. Ihr Alltag schon.</p>
+  <a class="btn primary" id="cta1" href="https://angebot.souvea.de/">Verfügbarkeit prüfen →</a>
 
-  <figure>
-    <img src="images/bild8-wandergruppe.jpg" alt="Fünf Frauen mit Rucksäcken wandern von hinten gesehen auf einem Waldweg" width="1344" height="756" loading="lazy">
-    <figcaption><b>Bild 6:</b> Der September. Woche drei der Wandergruppe. Das bin ich in der Mitte.</figcaption>
-  </figure>
-
-  <h2>Der Test, den ich nicht geplant hatte</h2>
-  <p>In den Herbstferien haben wir das Amsterdam-Wochenende endlich gemacht. Und weil wir schon unterwegs waren, sind wir danach noch eine Woche an die Nordsee gefahren. Zwei Wochen. Der Beutel stand zu Hause im Schrank, ich hatte ihn schlicht vergessen.</p>
-  <p>Erste Woche: nichts Auffälliges. Zweite Woche: das Nachmittagstief war wieder da. Am letzten Abend bin ich als Erste in die Ferienwohnung gegangen, während mein Mann noch am Strand saß.</p>
-  <p>Zu Hause habe ich weitergemacht. Nach drei Wochen war es wieder wie vor der Reise.</p>
-  <p>Meine Ernährungsberaterin sagte nur: „Sie haben gerade Ihre eigene Auswertung gemacht.“</p>
-  <p><b>Ein Placebo-Effekt hört nicht auf zu wirken, weil man den Koffer falsch gepackt hat.</b></p>
-
-  <h2>Was ich nehme und woran Sie es erkennen</h2>
-  <p>Es heißt <b>Souvea Alltagsenergie</b>. Auf der Packung steht nichts von Wechseljahren und nichts von Erschöpfung. Es wird als tägliches Kreatin für Frauen ab 35 beschrieben, für mehr Kraft und Energie im Alltag. Genau deshalb wäre ich vor zwei Jahren daran vorbeigelaufen.</p>
-  <p><b>Was in der Portion steckt:</b> 4.950 mg Kreatin-Monohydrat, mikronisiert. Dazu Vitamin B6, B12 und Pantothensäure, die zur Verringerung von Müdigkeit und Ermüdung beitragen. Und Vitamin D3 für die normale Muskelfunktion. Reinheitszertifiziert, ohne Zucker, ohne Füllstoffe, vegan. Ein Messlöffel, in Kaffee, Joghurt oder Wasser, jeden Morgen.</p>
-
-  <!-- ANGEBOTS-BOX #1 (löst die Sticky-Leiste aus) -->
-  <div class="cta" id="angebot">
-    <ul class="method">
-      <li>Dreimonatskur ab 0,90 € pro Tag</li>
-      <li>Premium-Versand, Lieferung aus Deutschland</li>
-      <li>90 Tage Geld-zurück-Garantie, ohne Rücksendung, ohne Begründung</li>
-      <li>Ohne Zucker. Ohne Füllstoffe. Vegan. Reinheitszertifiziert.</li>
-    </ul>
-    <a class="btn primary" id="cta1" href="https://angebot.souvea.de/">Verfügbarkeit für 90 Tage prüfen →</a>
-  </div>
-
-  <h2>Was mich die vier Jahre wirklich gekostet haben</h2>
-  <p>Die Zumba-Mitgliedschaft, die ich nicht mehr genutzt habe. Das Amsterdam-Wochenende, zweimal verschoben. Die Wandergruppe, ein ganzes Jahr nicht. Abende, an denen mein Mann alleine auf dem Sofa saß, weil ich schon um acht ins Bett musste.</p>
-  <p>Ich habe das nie in Euro zusammengerechnet. Aber ich habe es gezählt.</p>
-  <p>Die 90-Tage-Kur kostet 81,00 Euro, das sind 90 Cent am Tag. Ich rate zu den drei Monaten, nicht wegen des Rabatts, sondern weil die Ernährungsberaterin recht hatte: In den ersten zehn Tagen wollen Sie aufhören. Zwischen Woche vier und sieben passiert das meiste.</p>
-
-  <h2>Andere Frauen, dieselbe Reihenfolge</h2>
-  <p>Seit ich darüber rede (in der Schule, in der Wandergruppe, mit meiner Schwester), höre ich immer dieselbe Geschichte.</p>
-  <ul class="quotes">
-    <li>„Bei mir fing es mit 44 an. Erst dachte ich, es ist der Job. Dann dachte ich, ich bin eben kein Morgenmensch mehr. In Woche fünf habe ich morgens aufgeräumt und danach noch Sport gemacht. Das kannte ich seit Jahren nicht mehr.“<small>Renate · 49 · Verwaltungsleiterin</small></li>
-    <li>„Ich hatte schon Eisen, Magnesium und zwei Wochen Kur hinter mir. Nichts hielt. Ich hab es nur probiert, weil ich das Geld zurückbekommen hätte. Ich hab's nicht gebraucht.“<small>Martina · 53 · Selbstständige</small></li>
-    <li>„Ich dachte, ich brauche Urlaub. Ich brauchte das hier.“<small>Claudia · 47 · Grundschullehrerin</small></li>
+  <h2>Worauf Sie beim Kauf achten sollten</h2>
+  <p>Der Markt ist unübersichtlich. Vier Kriterien trennen das Sinnvolle vom Überflüssigen:</p>
+  <ul class="liste">
+  <li><b>Kreatin-Monohydrat</b>, nicht exotische Varianten. Das ist die Form, die in den Studien verwendet wurde.</li>
+  <li><b>Mindestens 3 Gramm pro Tagesportion.</b> Darunter greift die zugelassene Aussage nicht.</li>
+  <li><b>Mikronisiert und ohne Zucker oder Füllstoffe.</b> Fein gemahlenes Pulver löst sich im Kaffee, statt am Tassenboden zu liegen. Viele günstige Produkte strecken den Inhalt.</li>
+  <li><b>Vitamin D für die Muskelfunktion, B-Vitamine gegen Müdigkeit.</b> Diese Nährstoffe arbeiten demselben Ziel zu und sind bei Frauen über 55 häufig knapp.</li>
   </ul>
-  <p>Keine von ihnen redet von einem Wunder. Alle reden von Wochen. Und alle sagen denselben Satz: <b>Warum hat mir das niemand früher gesagt?</b></p>
+  <p>Die wenigsten Produkte erfüllen alle vier Punkte. Meist stehen am Ende drei bis fünf Dosen nebeneinander im Küchenregal, und an diesem Aufwand scheitern die meisten nach drei Wochen.</p>
 
-  <h2>Warum Ihnen das niemand gesagt hat</h2>
-  <p>Kreatin wurde 30 Jahre lang an jungen Männern erforscht und an junge Männer vermarktet. Auf der Dose war ein Bodybuilder. Keine Frau mit 48 kam auf die Idee, dass es um sie gehen könnte.</p>
-  <p>Dabei ist die Gruppe mit dem größten Nachfüllbedarf eine andere: Frauen ab 35, deren zelluläre Energiespeicher kleiner starten und weniger effizient aufgefüllt werden. Genau die Gruppe, die nie gefragt wurde.</p>
-  <p>Meine Ernährungsberaterin hat es so zusammengefasst: „Frauengesundheit war jahrzehntelang untererforscht. Das ist nicht Ihre Schuld. Und es ist kein Grund, sich damit abzufinden.“</p>
+  <h2>Ein Löffel, einmal am Morgen</h2>
+  <p>Ein deutscher Anbieter hat genau diese vier Punkte in einer Tagesportion zusammengefasst. <b>Souvea Alltagsenergie</b> liefert 4.950 mg mikronisiertes Kreatin-Monohydrat, dazu Vitamin D3, das zur Erhaltung einer normalen Muskelfunktion beiträgt, sowie Vitamin B6, B12 und Pantothensäure, die zur Verringerung von Müdigkeit und Ermüdung beitragen.</p>
+  <p>Das Pulver ist geschmacksneutral. Ein Messlöffel in den Morgenkaffee, umrühren, fertig. Das dauert zehn Sekunden. Kein Shaker, keine Tabletten, keine Ladephase. Ohne Zucker, ohne Füllstoffe, vegan, hergestellt in Deutschland. Ein Beutel (150 g) reicht für 30 Tage.</p>
 
-  <h2>Was passiert, wenn Sie nichts ändern</h2>
-  <p>Die Speicher füllen sich nicht von alleine besser. Wer zehn Jahre wartet, wartet nicht auf nichts. Er wartet, während Muskelmasse abbaut, die Regeneration langsamer wird und das Fenster, in dem der Körper auf zelluläre Unterstützung besonders gut anspricht, kleiner wird.</p>
-  <p>Ich wäre nicht zu dem Schluss gekommen, wenn mich nicht jemand gefragt hätte, wann die Periode aufgehört hat. Und wann die Erschöpfung angefangen hat.</p>
+  <h2>Warum drei Monate und nicht einer</h2>
+  <p>Weil das Depot sich langsam füllt und genauso langsam wieder leert. Ohne tägliche Zufuhr ist es nach etwa vier Wochen zurück auf dem Ausgangsstand.</p>
+  <p>Das hat eine praktische Folge: Eine 30-Tage-Packung ist leer, bevor die meisten Frauen überhaupt beurteilen können, ob sich etwas verändert hat. Realistisch lässt sich das nach acht bis zwölf Wochen sagen. Wer nach zwei Wochen aufhört, hört auf, bevor irgendetwas passiert ist, und schließt daraus das Falsche.</p>
+  <p>Die Dreimonatskur ist deshalb die sinnvolle Einheit, nicht die Einzelpackung.</p>
+  <table class="offer" id="angebot">
+    <thead>
+      <tr><td></td><th scope="col">30 Tage</th><th scope="col">60 Tage</th><th scope="col" class="best">90 Tage <small>(Empfehlung)</small></th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Inhalt</th><td>1 Beutel</td><td>2 Beutel</td><td class="best">3 Beutel</td></tr>
+      <tr><th scope="row">Preis pro Beutel</th><td>33,00&nbsp;€</td><td>30,00&nbsp;€</td><td class="best">27,00&nbsp;€</td></tr>
+      <tr><th scope="row">Gesamt</th><td>33,00&nbsp;€ zzgl. 4,90&nbsp;€ Versand</td><td>60,00&nbsp;€, versandfrei</td><td class="best">81,00&nbsp;€, versandfrei</td></tr>
+      <tr><th scope="row">Ihr Vorteil</th><td>—</td><td>10,90&nbsp;€</td><td class="best">22,90&nbsp;€</td></tr>
+      <tr><th scope="row">Garantie</th><td>90 Tage</td><td>90 Tage</td><td class="best">90 Tage</td></tr>
+    </tbody>
+  </table>
+  <p>Kein Abo. Lieferung in 2 bis 4 Werktagen aus Deutschland. Weihnachtsangebot bis 24.12.</p>
 
-  <h2>Wenn es bei Ihnen nichts bringt</h2>
-  <p>Dann schreiben Sie eine E-Mail und bekommen Ihr Geld zurück. Sie müssen nichts zurückschicken, nicht begründen. 90 Tage Garantie, genauso lang, wie die Kur läuft. Damit das Risiko bei uns liegt, nicht bei Ihnen.</p>
-  <p>Ich empfehle Ihnen etwas, das nichts kostet, bevor Sie bestellen. Nehmen Sie Ihren Kalender. Schauen Sie nach, wann Sie sich zuletzt ohne Grund energielos gefühlt haben und ob noch etwas anderes in diesem Jahr aufgehört hat.</p>
-  <p>Wenn diese beiden Daten näher beieinanderliegen, als Sie dachten: Dann haben Sie gerade selbst eine Frage beantwortet, die vier Jahre niemand gestellt hat.</p>
+  <h2>Das Risiko liegt beim Anbieter, nicht bei Ihnen</h2>
+  <p>Niemand möchte sich drei Monate blind binden. Deshalb gilt eine 90-Tage-Geld-zurück-Garantie ab Zustellung: Wenn sich für Sie nichts verändert, schreiben Sie eine E-Mail und bekommen Ihr Geld zurück. Auch bei geöffneter Packung, ohne Begründung.</p>
+  <p>Die Kur läuft 90 Tage, die Garantie ebenfalls. Im Klartext heißt das: Sie können die gesamte Kur aufbrauchen und trotzdem erstattet bekommen.</p>
 
-  <!-- ANGEBOTS-BOX #2 -->
-  <div class="cta">
-    <ul class="method">
-      <li>Dreimonatskur 81,00 € statt 119,97 €, rund 0,90 € am Tag</li>
-      <li>Gratis Versand, Lieferung aus Deutschland</li>
-      <li>90 Tage Geld-zurück-Garantie, ohne Rücksendung, genauso lang wie die Kur</li>
-      <li>Ohne Zucker. Ohne Füllstoffe. Vegan. Reinheitszertifiziert.</li>
-    </ul>
-    <a class="btn primary" href="https://angebot.souvea.de/">Verfügbarkeit für 90 Tage prüfen →</a>
+  <h2>Sie haben zwei Möglichkeiten</h2>
+  <p>Die eine: Es bleibt, wie es ist. Das Glas wandert weiter, der Einkauf in zwei Gängen, die Treppe mit Pause. Nichts davon ist dramatisch. Es wird nur jedes Jahr ein bisschen mehr.</p>
+  <p>Die andere: Ein Löffel im Morgenkaffee, dreimal die Woche ein paar Minuten in der Küche. Und in zwölf Wochen Ihre Liste noch einmal zur Hand nehmen und ehrlich nachsehen, was sich verändert hat. Falls nichts, holen Sie sich Ihr Geld zurück.</p>
+  <p>Für sich zu sorgen ist keine Eitelkeit. Es ist die Voraussetzung dafür, weiter für andere da sein zu können.</p>
+  <a class="btn primary" href="https://angebot.souvea.de/">Verfügbarkeit prüfen →</a>
+
+  <h2>Kurz gefragt</h2>
+  <p><b>Wann merke ich etwas?</b> Nicht über Nacht. Das Depot füllt sich über Wochen. Viele beurteilen nach vier bis zwölf Wochen, ob es für sie passt. Ergebnisse sind individuell und nicht garantiert.</p>
+  <p><b>Muss ich es morgens nehmen?</b> Morgens passt zum Ritual, deshalb der Kaffee. Entscheidend ist, dass Sie es täglich nehmen.</p>
+  <p><b>Schmeckt man es?</b> Nein. Es löst sich in Kaffee, Wasser oder Joghurt.</p>
+  <p><b>Ist das ein Abo?</b> Nein, Einmalkauf.</p>
+  <p><b>Für wen ist es nichts?</b> Bei Nierenerkrankungen, Schwangerschaft, Stillzeit, empfindlichem Magen-Darm-Trakt oder regelmäßiger Medikamenteneinnahme bitte vorher ärztlich klären. Nicht für Kinder und Jugendliche unter 18 Jahren.</p>
+
+  <div class="notes">
+    <p>* Die Angabe gilt für Erwachsene über 55 Jahre, die regelmäßig Krafttraining betreiben. Die positive Wirkung stellt sich bei einer täglichen Aufnahme von 3 g Kreatin in Verbindung mit Krafttraining ein, das mindestens dreimal wöchentlich über mehrere Wochen bei einer Intensität von mindestens 65 bis 75 % der Maximalkraft durchgeführt wird.</p>
+    <p>Quellen: Smith-Ryan et al., <i>Nutrients</i> 2021 · de Guingand et al., <i>Nutrients</i> 2020 · <i>Nutrients</i> 2025, „Creatine Supplementation Beyond Athletics“ · Claim-Bedingungen: Durchführungsverordnung (EU) 2017/672</p>
   </div>
-
-  <p class="ps"><i><b>P.S.</b> Meine Tochter hat am See ein Foto gemacht. Ich stehe drin, mitten im Wasser, lache. Sie hat es mir geschickt mit dem Text: „Das ist meine Mama.“ Ich habe es meiner Ernährungsberaterin gezeigt. Sie hat zurückgeschrieben: Sagen Sie es weiter.</i></p>
 </main>
 
 <footer class="site-footer">
-  <p class="disclaimer">Anzeige. Erfahrungsbericht einer Kundin, aufgezeichnet von der Redaktion. Individuelle Erfahrungen können abweichen. Nahrungsergänzungsmittel sind kein Ersatz für eine ausgewogene, abwechslungsreiche Ernährung und eine gesunde Lebensweise.</p>
+  <p class="disclaimer">Nahrungsergänzungsmittel sind kein Ersatz für eine ausgewogene und abwechslungsreiche Ernährung und eine gesunde Lebensweise. Die angegebene empfohlene Verzehrmenge darf nicht überschritten werden. Außerhalb der Reichweite von kleinen Kindern lagern. Dieser Beitrag ist Werbung: Souvea ist Herstellerin und Verkäuferin des beschriebenen Produkts.</p>
   <p>Copyright © Frauengesundheit Heute 2026</p>
   <p>Frauengesundheit Heute ist ein Angebot von Souvea</p>
   <p><a href="impressum.html">Impressum</a> &nbsp;·&nbsp; <a href="datenschutz.html">Datenschutzerklärung</a> &nbsp;·&nbsp; <a href="#" id="cookie-settings">Cookie-Einstellungen</a></p>
@@ -410,23 +366,5 @@ body.cta-on .sticky,body.cta-on .bottombar{opacity:1;transform:none;pointer-even
 </script>
 <script src="assets/consent.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
-   <!-- Souvea: fbclid und UTM-Parameter vom Artikel an die Salespage weitergeben.
-     Einfügen im Artikel (frauengesundheit-heute.de/b) direkt vor </body>. -->
-<script>
-(function () {
-  var keys = ['fbclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
-  var p = new URLSearchParams(location.search);
-  document.querySelectorAll('a[href*="angebot.souvea.de"]').forEach(function (a) {
-    try {
-      var u = new URL(a.href);
-      keys.forEach(function (k) {
-        if (p.get(k) && !u.searchParams.has(k)) u.searchParams.set(k, p.get(k));
-      });
-      a.href = u.toString();
-    } catch (e) {}
-  });
-})();
-</script>
-
 </body>
 </html>

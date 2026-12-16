@@ -1,11 +1,16 @@
 (function () {
-  var KEY = 'fgh_cookie_consent';
+  // v2: neue Abfrage, weil Microsoft Clarity dazugekommen ist.
+  // Gespeichert wird 'denied' oder eine Liste wie 'marketing,statistik'.
+  var KEY = 'fgh_cookie_consent_v2';
 
   var PIXEL_ID = '994197009757866';
   var pixelLoaded = false;
 
-  // Wird nur nach Einwilligung ausgeführt: lädt das Meta Pixel.
-  function onConsentGranted() {
+  var CLARITY_ID = 'zti12vmpn3';
+  var clarityLoaded = false;
+
+  // Wird nur nach Einwilligung in „Marketing“ ausgeführt: lädt das Meta Pixel.
+  function loadPixel() {
     if (pixelLoaded) return;
     pixelLoaded = true;
 
@@ -25,7 +30,7 @@
       var h = document.documentElement;
       if ((h.scrollTop + window.innerHeight) / h.scrollHeight >= 0.5) {
         vcSent = true;
-        fbq('track', 'ViewContent', { content_name: 'Advertorial Seit wann ist das so schwer' });
+        fbq('track', 'ViewContent', { content_name: 'Advertorial Machst du mal' });
         window.removeEventListener('scroll', checkScroll);
       }
     }
@@ -39,6 +44,51 @@
         fbq('track', 'Lead', { content_name: e.currentTarget.textContent.trim() });
       });
     }
+  }
+
+  // Wird nur nach Einwilligung in „Statistik“ ausgeführt: lädt Microsoft Clarity.
+  function loadClarity(marketing) {
+    if (!clarityLoaded) {
+      clarityLoaded = true;
+      (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", CLARITY_ID);
+    }
+    window.clarity('consentv2', { ad_Storage: marketing ? 'granted' : 'denied', analytics_Storage: 'granted' });
+  }
+
+  function has(v, name) { return (v || '').split(',').indexOf(name) !== -1; }
+
+  // Gibt die Angaben aus der Anzeigen-Adresse an alle Shop-Buttons weiter.
+  // UTM-Parameter immer, die Klick-Kennung fbclid nur nach Einwilligung in „Marketing“.
+  var UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id'];
+  function passParams(marketing) {
+    if (!window.URL || !window.URLSearchParams) return;
+    var from = new URLSearchParams(location.search);
+    var names = marketing ? UTM.concat('fbclid') : UTM;
+    var links = document.querySelectorAll('a[href^="https://angebot.souvea.de"]');
+    for (var i = 0; i < links.length; i++) {
+      var url = new URL(links[i].href);
+      names.forEach(function (n) { if (from.get(n)) url.searchParams.set(n, from.get(n)); });
+      links[i].href = url.toString();
+    }
+  }
+
+  function apply(v) {
+    passParams(has(v, 'marketing'));
+    if (has(v, 'marketing')) loadPixel();
+    if (has(v, 'statistik')) loadClarity(has(v, 'marketing'));
+  }
+
+  // Beim Widerruf: Cookies des jeweiligen Dienstes löschen
+  function dropCookies(names) {
+    var parts = location.hostname.split('.'), domains = [''];
+    for (var i = 0; i < parts.length - 1; i++) domains.push(';domain=.' + parts.slice(i).join('.'));
+    names.forEach(function (n) {
+      domains.forEach(function (d) { document.cookie = n + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/' + d; });
+    });
   }
 
   function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
@@ -62,38 +112,43 @@
 
   function close(o) { o.remove(); }
 
-  function decide(o, granted) {
-    var before = read();
-    write(granted ? 'granted' : 'denied');
+  function decide(o, marketing, statistik) {
+    var v = [marketing && 'marketing', statistik && 'statistik'].filter(Boolean).join(',') || 'denied';
+    write(v);
     close(o);
-    if (granted) onConsentGranted();
-    else if (pixelLoaded || before === 'granted') location.reload();
+    var revoked = (pixelLoaded && !marketing) || (clarityLoaded && !statistik);
+    if (!marketing) dropCookies(['_fbp', '_fbc']);
+    if (!statistik) dropCookies(['_clck', '_clsk']);
+    if (revoked) location.reload(); else apply(v);
   }
 
   function renderMain(o, box) {
     box.innerHTML = '<p>Unsere Website verwendet Cookies, um dein Nutzererlebnis zu verbessern. '
-      + 'Cookies können zur Personalisierung von Anzeigen verwendet werden. Ist das für dich in Ordnung?<br>'
+      + 'Cookies können zur Personalisierung von Anzeigen und zur Auswertung der Nutzung (Microsoft Clarity) verwendet werden. Ist das für dich in Ordnung?<br>'
       + '<a href="datenschutz.html">Ich will mehr wissen</a>.</p>'
       + '<button type="button" class="cc-link" id="cc-settings">Einstellungen</button>'
       + '<button type="button" class="cc-ok" id="cc-accept">Ok</button>';
-    document.getElementById('cc-accept').onclick = function () { decide(o, true); };
+    document.getElementById('cc-accept').onclick = function () { decide(o, true, true); };
     document.getElementById('cc-settings').onclick = function () { renderSettings(o, box); };
   }
 
   function renderSettings(o, box) {
-    var on = read() === 'granted';
+    var v = read();
     box.innerHTML = '<h2>Cookie-Einstellungen</h2>'
       + '<label class="cc-row"><input type="checkbox" checked disabled>'
       + '<div><strong>Notwendig</strong><span>Speichert deine Cookie-Auswahl. Immer aktiv.</span></div></label>'
-      + '<label class="cc-row"><input type="checkbox" id="cc-marketing"' + (on ? ' checked' : '') + '>'
+      + '<label class="cc-row"><input type="checkbox" id="cc-marketing"' + (has(v, 'marketing') ? ' checked' : '') + '>'
       + '<div><strong>Marketing (Meta-Pixel)</strong><span>Misst, wie unsere Anzeigen auf Facebook und Instagram wirken. '
+      + 'Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span></div></label>'
+      + '<label class="cc-row"><input type="checkbox" id="cc-statistik"' + (has(v, 'statistik') ? ' checked' : '') + '>'
+      + '<div><strong>Statistik (Microsoft Clarity)</strong><span>Zeigt uns, wie Besucher die Seite nutzen, z. B. Klicks, Scrollen und Mausbewegungen. '
       + 'Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span></div></label>'
       + '<button type="button" class="cc-save" id="cc-save">Auswahl speichern</button>'
       + '<button type="button" class="cc-ok" id="cc-accept">Alle akzeptieren</button>';
     document.getElementById('cc-save').onclick = function () {
-      decide(o, document.getElementById('cc-marketing').checked);
+      decide(o, document.getElementById('cc-marketing').checked, document.getElementById('cc-statistik').checked);
     };
-    document.getElementById('cc-accept').onclick = function () { decide(o, true); };
+    document.getElementById('cc-accept').onclick = function () { decide(o, true, true); };
   }
 
   function show() {
@@ -110,7 +165,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     var v = read();
-    if (v === 'granted') onConsentGranted(); else if (v !== 'denied') show();
+    if (v) apply(v); else { passParams(false); show(); }
     var l = document.getElementById('cookie-settings');
     if (l) l.addEventListener('click', function (e) { e.preventDefault(); show(); });
   });
