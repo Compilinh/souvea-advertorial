@@ -428,5 +428,27 @@ body.cta-on .sticky,body.cta-on .bottombar{opacity:1;transform:none;pointer-even
 </script>
 <script src="assets/consent.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script>
+(function(){
+  try {
+    var keys=['fbclid','utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
+    var here=new URLSearchParams(window.location.search);
+    var links=document.querySelectorAll('a[href]');
+    for(var i=0;i<links.length;i++){
+      try {
+        var a=links[i];
+        if(a.href.indexOf('angebot.souvea.de')===-1) continue;
+        var u=new URL(a.href);
+        var changed=false;
+        for(var k=0;k<keys.length;k++){
+          var v=here.get(keys[k]);
+          if(v && !u.searchParams.has(keys[k])){u.searchParams.set(keys[k],v);changed=true;}
+        }
+        if(changed) a.href=u.toString();
+      } catch(e){}
+    }
+  } catch(e){}
+})();
+</script>
 </body>
 </html>
