@@ -361,5 +361,26 @@ body.cta-on .sticky,body.cta-on .bottombar{opacity:1;transform:none;pointer-even
 </script>
 <script src="assets/consent.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script>
+// Hängt fbclid und UTM-Parameter aus der Seitenadresse an alle Links zu angebot.souvea.de an.
+// Parameter, die am Link schon stehen, werden nicht überschrieben.
+(function () {
+  try {
+    var names = ['fbclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+    var from = new URLSearchParams(window.location.search);
+    var links = document.querySelectorAll('a[href*="angebot.souvea.de"]');
+    for (var i = 0; i < links.length; i++) {
+      try {
+        var url = new URL(links[i].href);
+        for (var j = 0; j < names.length; j++) {
+          var value = from.get(names[j]);
+          if (value && !url.searchParams.has(names[j])) url.searchParams.set(names[j], value);
+        }
+        links[i].href = url.toString();
+      } catch (e) {}
+    }
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
