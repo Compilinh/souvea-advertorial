@@ -94,17 +94,18 @@
   function write(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
 
   var G = '#326C53';
-  var css = '#cc-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9998;display:flex;align-items:center;justify-content:center;padding:16px}'
-    + '#cc-banner{background:#fff;color:#2b2b2b;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.25);padding:24px 22px 20px;width:100%;max-width:560px;font-family:inherit;font-size:14px;line-height:1.55;text-align:center}'
-    + '#cc-banner p{margin:0 0 18px;color:#3a3a3a}'
+  // Schmale Leiste am unteren Rand, ohne Abdunkeln der Seite
+  var css = '#cc-overlay{position:fixed;left:0;right:0;bottom:0;z-index:9998;background:#fff;border-top:1px solid #DADCE0;box-shadow:0 -6px 24px rgba(0,0,0,.12);max-height:85vh;overflow-y:auto}'
+    + '#cc-banner{color:#2b2b2b;padding:14px 18px calc(14px + env(safe-area-inset-bottom));width:100%;max-width:720px;margin:0 auto;font-family:inherit;font-size:14px;line-height:1.5;text-align:center}'
+    + '#cc-banner p{margin:0 0 8px;color:#3a3a3a;text-align:left}'
     + '#cc-banner a{color:#000;text-decoration:underline}'
-    + '#cc-banner .cc-link{display:inline-block;background:none;border:none;font-family:inherit;font-size:15px;font-weight:600;color:#000;cursor:pointer;margin:0 0 16px;padding:4px 8px}'
-    + '#cc-banner .cc-ok{display:block;width:100%;font-family:inherit;font-size:16px;font-weight:600;padding:13px 16px;border-radius:6px;border:none;background:' + G + ';color:#fff;cursor:pointer}'
+    + '#cc-banner .cc-link{display:inline-block;background:none;border:none;font-family:inherit;font-size:14px;font-weight:600;color:#000;text-decoration:underline;cursor:pointer;margin:0 0 8px;padding:4px 8px}'
+    + '#cc-banner .cc-ok{display:block;width:100%;font-family:inherit;font-size:16px;font-weight:600;padding:11px 16px;border-radius:6px;border:none;background:' + G + ';color:#fff;cursor:pointer}'
     + '#cc-banner .cc-ok:hover{background:#285944}'
     + '#cc-banner .cc-save{display:block;width:100%;font-family:inherit;font-size:15px;font-weight:600;padding:12px 16px;border-radius:6px;border:2px solid ' + G + ';background:#fff;color:' + G + ';cursor:pointer;margin-bottom:10px}'
-    + '#cc-banner h2{font-size:17px;font-weight:600;margin:0 0 14px;color:#000}'
-    + '#cc-banner .cc-row{display:flex;align-items:flex-start;gap:12px;text-align:left;padding:12px 0;border-top:1px solid #E2DED5}'
-    + '#cc-banner .cc-row:last-of-type{border-bottom:1px solid #E2DED5;margin-bottom:18px}'
+    + '#cc-banner h2{font-size:16px;font-weight:600;margin:4px 0 8px;color:#000;text-align:left}'
+    + '#cc-banner .cc-row{display:flex;align-items:flex-start;gap:12px;text-align:left;padding:10px 0;border-top:1px solid #E2DED5}'
+    + '#cc-banner .cc-row:last-of-type{border-bottom:1px solid #E2DED5;margin-bottom:12px}'
     + '#cc-banner .cc-row input{width:20px;height:20px;margin-top:2px;accent-color:' + G + ';flex-shrink:0}'
     + '#cc-banner .cc-row strong{display:block;color:#000;font-size:14.5px}'
     + '#cc-banner .cc-row span{font-size:13px;color:#54595F}';
@@ -122,9 +123,8 @@
   }
 
   function renderMain(o, box) {
-    box.innerHTML = '<p>Unsere Website verwendet Cookies, um dein Nutzererlebnis zu verbessern. '
-      + 'Cookies können zur Personalisierung von Anzeigen und zur Auswertung der Nutzung (Microsoft Clarity) verwendet werden. Ist das für dich in Ordnung?<br>'
-      + '<a href="datenschutz.html">Ich will mehr wissen</a>.</p>'
+    box.innerHTML = '<p>Wir verwenden Cookies, um unsere Anzeigen zu messen (Meta-Pixel) und die Nutzung auszuwerten '
+      + '(Microsoft Clarity). Ist das für dich in Ordnung? <a href="datenschutz.html">Mehr erfahren</a></p>'
       + '<button type="button" class="cc-link" id="cc-settings">Einstellungen</button>'
       + '<button type="button" class="cc-ok" id="cc-accept">Ok</button>';
     document.getElementById('cc-accept').onclick = function () { decide(o, true, true); };
@@ -157,7 +157,7 @@
     }
     var o = document.createElement('div'); o.id = 'cc-overlay';
     var box = document.createElement('div');
-    box.id = 'cc-banner'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Cookie-Einstellungen');
+    box.id = 'cc-banner'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'false'); box.setAttribute('aria-label', 'Cookie-Einstellungen');
     o.appendChild(box); document.body.appendChild(o);
     renderMain(o, box);
   }
