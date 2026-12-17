@@ -95,20 +95,28 @@
   function write(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
 
   var G = '#326C53';
-  var css = '#cc-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9998;display:flex;align-items:center;justify-content:center;padding:16px}'
-    + '#cc-banner{background:#fff;color:#2b2b2b;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.25);padding:24px 22px 20px;width:100%;max-width:560px;font-family:inherit;font-size:14px;line-height:1.55;text-align:center}'
-    + '#cc-banner p{margin:0 0 18px;color:#3a3a3a}'
+  // Schmale Leiste am unteren Rand. Die Seite bleibt dahinter sichtbar und bedienbar.
+  var css = '#cc-overlay{position:fixed;left:0;right:0;bottom:0;z-index:9998;background:#fff;border-top:1px solid #E2DED5;box-shadow:0 -6px 24px rgba(0,0,0,.12);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}'
+    + '#cc-banner{max-width:1100px;margin:0 auto;color:#2b2b2b;font-family:inherit;font-size:13.5px;line-height:1.45}'
     + '#cc-banner a{color:#000;text-decoration:underline}'
-    + '#cc-banner .cc-link{display:inline-block;background:none;border:none;font-family:inherit;font-size:15px;font-weight:600;color:#000;cursor:pointer;margin:0 0 16px;padding:4px 8px}'
-    + '#cc-banner .cc-ok{display:block;width:100%;font-family:inherit;font-size:16px;font-weight:600;padding:13px 16px;border-radius:6px;border:none;background:' + G + ';color:#fff;cursor:pointer}'
+    + '#cc-banner .cc-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}'
+    + '#cc-banner .cc-bar p{margin:0;flex:1 1 320px;color:#3a3a3a}'
+    + '#cc-banner .cc-btns{display:flex;gap:8px;flex:1 1 auto;justify-content:flex-end}'
+    + '#cc-banner button{font-family:inherit;font-size:14px;font-weight:600;padding:9px 18px;border-radius:6px;cursor:pointer;line-height:1.2}'
+    + '#cc-banner .cc-link{background:none;border:none;padding:4px 8px;font-size:14px;font-weight:600;color:#000;text-decoration:underline;text-underline-offset:3px}'
+    + '#cc-banner .cc-main{flex-direction:column;align-items:center;gap:2px;flex:0 0 260px}'
+    + '#cc-banner .cc-main .cc-ok{width:100%;font-size:16px;padding:13px 16px}'
+    + '#cc-banner .cc-ok{border:none;background:' + G + ';color:#fff}'
     + '#cc-banner .cc-ok:hover{background:#285944}'
-    + '#cc-banner .cc-save{display:block;width:100%;font-family:inherit;font-size:15px;font-weight:600;padding:12px 16px;border-radius:6px;border:2px solid ' + G + ';background:#fff;color:' + G + ';cursor:pointer;margin-bottom:10px}'
-    + '#cc-banner h2{font-size:17px;font-weight:600;margin:0 0 14px;color:#000}'
-    + '#cc-banner .cc-row{display:flex;align-items:flex-start;gap:12px;text-align:left;padding:12px 0;border-top:1px solid #E2DED5}'
-    + '#cc-banner .cc-row:last-of-type{border-bottom:1px solid #E2DED5;margin-bottom:18px}'
-    + '#cc-banner .cc-row input{width:20px;height:20px;margin-top:2px;accent-color:' + G + ';flex-shrink:0}'
-    + '#cc-banner .cc-row strong{display:block;color:#000;font-size:14.5px}'
-    + '#cc-banner .cc-row span{font-size:13px;color:#54595F}';
+    + '#cc-banner .cc-save{border:2px solid ' + G + ';background:#fff;color:' + G + '}'
+    + '#cc-banner .cc-panel{max-width:560px;margin:0 auto;max-height:70vh;overflow:auto}'
+    + '#cc-banner h2{font-size:15px;font-weight:600;margin:2px 0 6px;color:#000}'
+    + '#cc-banner .cc-row{display:flex;align-items:flex-start;gap:12px;padding:8px 0;border-top:1px solid #E2DED5}'
+    + '#cc-banner .cc-row input{width:18px;height:18px;margin-top:2px;accent-color:' + G + ';flex-shrink:0}'
+    + '#cc-banner .cc-row strong{display:block;color:#000;font-size:14px}'
+    + '#cc-banner .cc-row span{font-size:12.5px;color:#54595F}'
+    + '#cc-banner .cc-panel .cc-btns{border-top:1px solid #E2DED5;padding-top:10px}'
+    + '@media (max-width:599px){#cc-banner .cc-btns{width:100%}#cc-banner .cc-btns button{flex:1}#cc-banner .cc-main{flex-basis:100%}#cc-banner .cc-main button{flex:none}}';
 
   function close(o) { o.remove(); }
 
@@ -123,18 +131,17 @@
   }
 
   function renderMain(o, box) {
-    box.innerHTML = '<p>Unsere Website verwendet Cookies, um dein Nutzererlebnis zu verbessern. '
-      + 'Cookies können zur Personalisierung von Anzeigen und zur Auswertung der Nutzung (Microsoft Clarity) verwendet werden. Ist das für dich in Ordnung?<br>'
-      + '<a href="datenschutz.html">Ich will mehr wissen</a>.</p>'
-      + '<button type="button" class="cc-link" id="cc-settings">Einstellungen</button>'
-      + '<button type="button" class="cc-ok" id="cc-accept">Ok</button>';
+    box.innerHTML = '<div class="cc-bar"><p>Wir verwenden Cookies, um unsere Anzeigen zu messen (Meta-Pixel) und die Nutzung auszuwerten (Microsoft Clarity). '
+      + 'Ist das für dich in Ordnung? <a href="datenschutz.html">Mehr erfahren</a></p>'
+      + '<div class="cc-btns cc-main"><button type="button" class="cc-link" id="cc-settings">Einstellungen</button>'
+      + '<button type="button" class="cc-ok" id="cc-accept">Ok</button></div></div>';
     document.getElementById('cc-accept').onclick = function () { decide(o, true, true); };
     document.getElementById('cc-settings').onclick = function () { renderSettings(o, box); };
   }
 
   function renderSettings(o, box) {
     var v = read();
-    box.innerHTML = '<h2>Cookie-Einstellungen</h2>'
+    box.innerHTML = '<div class="cc-panel"><h2>Cookie-Einstellungen</h2>'
       + '<label class="cc-row"><input type="checkbox" checked disabled>'
       + '<div><strong>Notwendig</strong><span>Speichert deine Cookie-Auswahl. Immer aktiv.</span></div></label>'
       + '<label class="cc-row"><input type="checkbox" id="cc-marketing"' + (has(v, 'marketing') ? ' checked' : '') + '>'
@@ -143,8 +150,8 @@
       + '<label class="cc-row"><input type="checkbox" id="cc-statistik"' + (has(v, 'statistik') ? ' checked' : '') + '>'
       + '<div><strong>Statistik (Microsoft Clarity)</strong><span>Zeigt uns, wie Besucher die Seite nutzen, z. B. Klicks, Scrollen und Mausbewegungen. '
       + 'Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span></div></label>'
-      + '<button type="button" class="cc-save" id="cc-save">Auswahl speichern</button>'
-      + '<button type="button" class="cc-ok" id="cc-accept">Alle akzeptieren</button>';
+      + '<div class="cc-btns"><button type="button" class="cc-save" id="cc-save">Auswahl speichern</button>'
+      + '<button type="button" class="cc-ok" id="cc-accept">Alle akzeptieren</button></div></div>';
     document.getElementById('cc-save').onclick = function () {
       decide(o, document.getElementById('cc-marketing').checked, document.getElementById('cc-statistik').checked);
     };
@@ -158,7 +165,7 @@
     }
     var o = document.createElement('div'); o.id = 'cc-overlay';
     var box = document.createElement('div');
-    box.id = 'cc-banner'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Cookie-Einstellungen');
+    box.id = 'cc-banner'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'false'); box.setAttribute('aria-label', 'Cookie-Einstellungen');
     o.appendChild(box); document.body.appendChild(o);
     renderMain(o, box);
   }
